@@ -1,0 +1,36 @@
+# Thiết kế đối chứng ở tầng chọn mẫu, miền 1 chiều.
+protocol_version: 1
+candidate_domain: [0.0, 1.0]
+weight: 1.0
+kernels: [diagonal, rbf]  # Thứ tự cũng xác định kernel_index (đếm từ 0).
+rbf_lengthscale: 0.10
+rng: numpy.random.Generator(PCG64)
+sampler_root_seed: 20261201
+# Một RNG cho mỗi điều kiện, tiến trạng thái qua các lần lấy mẫu.
+# Các chỉ số điều kiện đều đếm từ 0 theo thứ tự khai báo.
+A:
+  fixed_points: {A: 0.10, C: 0.90}
+  B_positions: [0.50, 0.30, 0.20, 0.15, 0.11]
+  candidate_order: [A, B, C]
+  k: 2
+  draws_per_condition: 10000
+  sampler_seed_sequence: [sampler_root_seed, 1, position_index, kernel_index]
+  metric: probability_of_pair_AB
+  interval: wilson_95
+B:
+  centers: [0.125, 0.375, 0.625, 0.875]
+  points_per_cluster: 8
+  layout_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  # Generator(PCG64(layout_seed)).uniform(-1, 1, size=(4,8)), một lần/seed.
+  # X = centers[:, None] + radius * offsets. Trải phẳng theo thứ tự C.
+  radii: [0.10, 0.04, 0.01]
+  k: 4
+  draws_per_condition: 1000
+  sampler_seed_sequence: [sampler_root_seed, 2, layout_seed, radius_index, kernel_index]
+  near_pair_distance_lte: 0.02
+  metrics: [near_pair_fraction, distinct_cluster_count]
+  difference: rbf_minus_diagonal
+  interval: paired_t_95_across_layout_seeds_per_radius
+tracking:
+  project: metagamebo-midterm-2026
+  tag: final-kdpp
