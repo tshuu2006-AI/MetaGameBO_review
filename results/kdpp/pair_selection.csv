@@ -1,0 +1,11 @@
+b_position,kernel,hits,draws
+0.5,diagonal,3308,10000
+0.5,rbf,3319,10000
+0.3,diagonal,3305,10000
+0.3,rbf,3259,10000
+0.2,diagonal,3390,10000
+0.2,rbf,2353,10000
+0.15,diagonal,3365,10000
+0.15,rbf,1010,10000
+0.11,diagonal,3318,10000
+0.11,rbf,63,10000

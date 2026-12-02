@@ -1,0 +1,93 @@
+{
+  "synthetic": {
+    "run_id": "phase4-local-02",
+    "base_commit": "0aad7188a19d012736b4990d11523d658f3cae75",
+    "python": "3.11.14",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "torch": "2.2.2+cpu",
+      "PyYAML": "6.0.2",
+      "matplotlib": "3.10.1"
+    },
+    "original_sha256": {
+      "candidates.csv": "c762cd73e3b16050c1f8647c62b7a019008062ec9fc96863f0afdc2a15a95f4b",
+      "draws.csv": "56ba015bb36e351e7b7c9034297ca1f3bb6426a8c878af93923c23e46d0f4230",
+      "summary.json": "73320905de357f512c286533d30a0e9e383480d25ed4828fa756779c17bd8244",
+      "kdpp_phase2.yaml": "4864e7be3d0e9816f005efba5c55638255c4ce009521cc0542507833d9d2524e",
+      "condition_metrics.csv": "410079d6669edd9978ffd8f6eac21ec2cc08500b53bdc829ede41ee137455ce0",
+      "paired_B.csv": "bd4ba7d5c391c86c209659e4755724352bced22992e3a52a09cbdf96b50294d3",
+      "source/experiments/kdpp_phase4.py": "3bdb70f156d0391cc466ffa0a954b0dfbcdf3d4f220d72d8234007bc7e80a1d4",
+      "source/experiments/kdpp_smoke.py": "cc5c455007ee7fdbce72ec762d6a8ab2473f4516d4c9bf120d7e02d45558034d",
+      "source/models/metagamebo_remake/kdpp.py": "92c81a30bd29d27ea3c8b6eef3864846c99ce08df88ed317f7ded452425fe843"
+    }
+  },
+  "forrester": {
+    "run_id": "forrester-author-lambda-01",
+    "author_commit": "489213ddcfbfe275a8b443c0d8b136ef6c36ad2c",
+    "training": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "tasks": 200,
+      "points_per_task": 32,
+      "epochs": 100,
+      "batch_size": 10,
+      "alpha": 0.8,
+      "kdpp_fraction": 0.4,
+      "kdpp_lr": 0.1,
+      "use_dro": true,
+      "use_kdpp": true,
+      "rbf_lengthscale": 0.1,
+      "author_source_sha256": {
+        "MetaGameBO.py": "8168f5702f2b1938d6bc6e3dd861e9219dda20d19cba6576f9cac4159c6b4cab",
+        "meta_learning/trainer.py": "e850b34e83aa94b1dda6ec974774c2b3a4f5a36536dca916e966f1c3479b6b01",
+        "meta_learning/meta_classifier.py": "eaa9f2e7e8a3462fa9be835da8faf00cbbe1818f61c31b8d79d09fc72264f607"
+      },
+      "generator_sha256": "0a7b702fcf451863e90eb83cfad8dc6e50255c56bcca285afd6ce2bc441aa7d3",
+      "python": "3.11.14 (main, Oct 28 2025, 12:11:26) [Clang 20.1.4 ]",
+      "packages": {
+        "numpy": "1.26.4",
+        "torch": "2.2.2+cpu",
+        "scipy": "1.11.4",
+        "scikit-learn": "1.1.3"
+      }
+    },
+    "selected_lambda": 1.0,
+    "confirmation_seeds": [
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "source_sha256": {
+      "kdpp_author_forrester.py": "6746a890b02c64436fca7ba760960ef021361b02ef761feb6eb76b5c570c710b",
+      "kdpp_author_lambda.py": "d0e0001be287e68827aae83df6f493fe4ba21272fd5e702bb53692fe855f8a0e",
+      "analyze_kdpp_author_forrester.py": "be8c83e4e344b1d24f839de86330de52927354fae2f1ac8a262c0814c3c9be59"
+    },
+    "original_sha256": {
+      "tuning/scores.csv": "891b11ed9c5a1b89038e7d4d7e10848612c60a5fd6b03e7ef89a2eecb7c44fe6",
+      "confirmation/scores.csv": "fb328531f0c8d1f3f2a9fd9e1c6a5a759b253fe033815f4f942fe67a34f481f0"
+    }
+  },
+  "published_sha256": {
+    "cluster_diversity.csv": "776ae762e9652030aaa37ba766a5d25348ec6e30d6703c0c2e29d5483b348cd7",
+    "forrester_scores.csv": "593bfb572d20f8a6b56422736225973f3069ce269aed83d6343a4a3397dd101d",
+    "pair_selection.csv": "b35c24ef68a806ba11161b329ee0e7a3b6d1c63718070097a3c3221715323ced"
+  }
+}
