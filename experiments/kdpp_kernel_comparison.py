@@ -272,7 +272,7 @@ def run(output, candidate_source):
         "git_head": git("rev-parse", "HEAD"),
         "git_branch": git("branch", "--show-current"),
         "git_status": git("status", "--short"),
-        "argv": [sys.executable, "-m", "experiments.kdpp_phase4", *sys.argv[1:]],
+        "argv": [sys.executable, "-m", "experiments.kdpp_kernel_comparison", *sys.argv[1:]],
         "device": "cpu",
         "python": platform.python_version(),
         "platform": platform.platform(),

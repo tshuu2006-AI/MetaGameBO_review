@@ -20,7 +20,7 @@ Giữ A và C cố định, dịch B về phía A. Mỗi kernel lấy 10.000 m�
 | 0,05 | 33,65% | 10,10% | 9,959% |
 | 0,01 | 33,18% | 0,63% | 0,495% |
 
-[Mã lấy mẫu](experiments/kdpp_phase4.py) · [CSV số lần chọn cặp](results/kdpp/pair_selection.csv)
+[Mã lấy mẫu](experiments/kdpp_kernel_comparison.py) · [CSV số lần chọn cặp](results/kdpp/pair_selection.csv)
 
 ### 2. Độ phủ trên dữ liệu có cụm
 
@@ -46,7 +46,7 @@ Nhóm thay kernel trong bước tính xác suất biên của mã tác giả. M�
 
 RBF giảm CVaR theo cả hai cách tính trong thiết lập đã thử. Khoảng tin cậy của chênh lệch Val Loss chứa 0. CVaR với trọng số EI chung chấm hai mô hình bằng cùng trọng số trước k-DPP. Các chỉ số từ trainer dùng trọng số sau k-DPP của từng biến thể, và Val Loss còn có thành phần regularization. Để tham chiếu, Bảng 1 của bài báo ghi Average Loss là 0,0183 và CVaR là 0,0934 cho MetaGameBO.
 
-[Mã chạy Forrester](experiments/kdpp_author_lambda.py) · [CSV theo seed](results/kdpp/forrester_scores.csv) · [Nguồn số liệu và môi trường](results/kdpp/provenance.json)
+[Mã chạy Forrester](experiments/kdpp_forrester_comparison.py) · [CSV theo seed](results/kdpp/forrester_scores.csv) · [Nguồn số liệu và môi trường](results/kdpp/provenance.json)
 
 ## Kiểm tra số liệu
 
@@ -77,17 +77,17 @@ git -C runs/kdpp/author checkout --detach 489213ddcfbfe275a8b443c0d8b136ef6c36ad
 **Lấy mẫu tổng hợp.** Chạy và kiểm tra lại 160.000 lượt lấy mẫu.
 
 ```bash
-python -m experiments.kdpp_phase4 --output runs/kdpp/synthetic-replay
-python -m experiments.kdpp_phase4 --audit runs/kdpp/synthetic-replay
-python -m experiments.plot_kdpp_phase4 runs/kdpp/synthetic-replay
+python -m experiments.kdpp_kernel_comparison --output runs/kdpp/synthetic-replay
+python -m experiments.kdpp_kernel_comparison --audit runs/kdpp/synthetic-replay
+python -m experiments.plot_kdpp_kernel_comparison runs/kdpp/synthetic-replay
 ```
 
 **Forrester.** Dữ liệu được sinh theo seed, với 200 task × 32 điểm. Lệnh đầu chạy thử một cặp trong một epoch. Lệnh sau chạy 60 lượt huấn luyện, mỗi lượt 100 epoch.
 
 ```bash
-python -m experiments.kdpp_author_lambda --source runs/kdpp/author \
+python -m experiments.kdpp_forrester_comparison --source runs/kdpp/author \
   --smoke --output runs/kdpp/forrester-smoke
-python -m experiments.kdpp_author_lambda --source runs/kdpp/author \
+python -m experiments.kdpp_forrester_comparison --source runs/kdpp/author \
   --workers 2 --output runs/kdpp/forrester-replay
 ```
 

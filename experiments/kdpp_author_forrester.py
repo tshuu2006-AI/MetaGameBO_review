@@ -349,7 +349,7 @@ def main():
     elif args.epochs == EPOCHS:
         launch(args)
     else:
-        parser.error("Use --smoke with experiments.kdpp_author_lambda for a short paired run")
+        parser.error("Use --smoke with experiments.kdpp_forrester_comparison for a short paired run")
 
 
 if __name__ == "__main__":

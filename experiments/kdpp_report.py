@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 from experiments import kdpp_smoke as synthetic
-from experiments.kdpp_author_lambda import (
+from experiments.kdpp_forrester_comparison import (
     ALL_CANDIDATES,
     CONFIRMATION_SEEDS,
     TAIL,

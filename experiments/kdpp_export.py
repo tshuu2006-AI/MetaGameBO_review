@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from experiments.kdpp_author_forrester import digest, read_json, write_json
-from experiments.kdpp_author_lambda import save_csv
+from experiments.kdpp_forrester_comparison import save_csv
 from experiments.kdpp_report import read_rows, tables
 from experiments.kdpp_smoke import COVERAGE, NEAR
 

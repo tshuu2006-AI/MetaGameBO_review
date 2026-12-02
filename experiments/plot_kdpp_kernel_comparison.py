@@ -1,4 +1,4 @@
-"""Export the two poster figures from saved phase 4 metrics."""
+"""Export the two poster figures from saved kernel comparison metrics."""
 
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ def plot_b(output, summary, config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path, help="Directory containing phase 4 summary and configuration")
+    parser.add_argument("run", type=Path, help="Directory containing kernel comparison summary and configuration")
     args = parser.parse_args()
     summary = json.loads((args.run / "summary.json").read_text(encoding="utf-8"))
     config = yaml.safe_load((args.run / CONFIG.name).read_bytes())
