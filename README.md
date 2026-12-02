@@ -20,7 +20,7 @@ Giữ A và C cố định, dịch B về phía A. Mỗi kernel lấy 10.000 m�
 | 0,05 | 33,65% | 10,10% | 9,959% |
 | 0,01 | 33,18% | 0,63% | 0,495% |
 
-[Mã lấy mẫu](experiments/kdpp_kernel_comparison.py) · [CSV số lần chọn cặp](results/kdpp/pair_selection.csv) · [Run lấy mẫu](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-0d270de783f857bf32ee)
+[Mã lấy mẫu](experiments/kdpp_kernel_comparison.py) · [CSV số lần chọn cặp](results/kdpp/pair_selection.csv) · [Run lấy mẫu](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-0d270de783f857bf32ee?nw=9cgrrwlwmmw)
 
 ### 2. Độ phủ trên dữ liệu có cụm
 
@@ -32,7 +32,7 @@ Mỗi mẫu gồm 4 điểm chọn từ 4 cụm, mỗi cụm có 8 điểm. Mộ
 | 0,04 | 9,54% → 0,34% | 2,817 → 3,651 |
 | 0,01 | 22,62% → 0,62% | 2,816 → 3,963 |
 
-[Cấu hình lấy mẫu](configs/kdpp_phase2.yaml) · [CSV theo seed](results/kdpp/cluster_diversity.csv) · [Run lấy mẫu](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-0d270de783f857bf32ee)
+[Cấu hình lấy mẫu](configs/kdpp_phase2.yaml) · [CSV theo seed](results/kdpp/cluster_diversity.csv) · [Run lấy mẫu](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-0d270de783f857bf32ee?nw=9cgrrwlwmmw)
 
 ### 3. MetaGameBO trên Forrester
 
@@ -59,7 +59,7 @@ python -m pip install numpy==1.26.4 scipy==1.11.4 PyYAML==6.0.2
 python -m experiments.kdpp_report
 ```
 
-W&B lưu kết quả đã chạy trên Ubuntu với tag `final-kdpp`. Báo cáo có liên kết tới từng seed Forrester và Artifact chứa JSON, CSV và hình. [Báo cáo cuối kỳ](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/reports/Cu%E1%BB%91i-k%E1%BB%B3-%C2%B7-%C4%90%E1%BB%91i-ch%E1%BB%A9ng-k-DPP-trong-MetaGameBO--VmlldzoxODM5NzE1OA==) · [Workspace cuối kỳ](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/workspace?nw=9cgrrwlwmmw) · [Run tổng hợp và Artifact](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-33469cdc112b10fd1c13/artifacts)
+W&B lưu kết quả đã chạy trên Ubuntu với tag `final-kdpp`. Báo cáo có liên kết tới từng seed Forrester và Artifact chứa JSON, CSV và hình. [Báo cáo cuối kỳ](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/reports/Cu%E1%BB%91i-k%E1%BB%B3-%C2%B7-%C4%90%E1%BB%91i-ch%E1%BB%A9ng-k-DPP-trong-MetaGameBO--VmlldzoxODM5NzE1OA==) · [Workspace cuối kỳ](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/workspace?nw=9cgrrwlwmmw) · [Run tổng hợp và Artifact](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-33469cdc112b10fd1c13/artifacts?nw=9cgrrwlwmmw)
 
 Bộ dữ liệu đầu vào được sinh theo seed. Bản dữ liệu công khai đang chờ cập nhật.
 
