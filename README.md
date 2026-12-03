@@ -46,7 +46,7 @@ Nhóm thay kernel trong bước tính xác suất biên của mã tác giả. M�
 
 RBF giảm CVaR theo cả hai cách tính trong thiết lập đã thử. Khoảng tin cậy của chênh lệch Val Loss chứa 0. CVaR với trọng số EI chung chấm hai mô hình bằng cùng trọng số trước k-DPP. Các chỉ số từ trainer dùng trọng số sau k-DPP của từng biến thể, và Val Loss còn có thành phần regularization. Để tham chiếu, Bảng 1 của bài báo ghi Average Loss là 0,0183 và CVaR là 0,0934 cho MetaGameBO.
 
-[Mã chạy Forrester](experiments/kdpp_forrester_comparison.py) · [CSV theo seed](results/kdpp/forrester_scores.csv) · [Nguồn số liệu và môi trường](results/kdpp/provenance.json) · [Các run Forrester trong báo cáo](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/reports/Cu%E1%BB%91i-k%E1%BB%B3-%C2%B7-%C4%90%E1%BB%91i-ch%E1%BB%A9ng-k-DPP-trong-MetaGameBO--VmlldzoxODM5NzE1OA==)
+[Mã chạy Forrester](experiments/kdpp_forrester_comparison.py) · [CSV theo seed](results/kdpp/forrester_scores.csv) · [Nguồn số liệu và môi trường](results/kdpp/provenance.json) · [20 run kiểm chứng trong mục Tổng quan](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/workspace?nw=9cgrrwlwmmw)
 
 ## Kiểm tra số liệu
 
@@ -59,7 +59,7 @@ python -m pip install numpy==1.26.4 scipy==1.11.4 PyYAML==6.0.2
 python -m experiments.kdpp_report
 ```
 
-W&B lưu kết quả đã chạy trên Ubuntu với tag `final-kdpp`. Báo cáo có liên kết tới từng seed Forrester và Artifact chứa JSON, CSV và hình. [Báo cáo cuối kỳ](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/reports/Cu%E1%BB%91i-k%E1%BB%B3-%C2%B7-%C4%90%E1%BB%91i-ch%E1%BB%A9ng-k-DPP-trong-MetaGameBO--VmlldzoxODM5NzE1OA==) · [Workspace cuối kỳ](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/workspace?nw=9cgrrwlwmmw) · [Run tổng hợp và Artifact](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-33469cdc112b10fd1c13/artifacts?nw=9cgrrwlwmmw)
+W&B lưu kết quả với tag `final-kdpp`. Mục **Tổng quan** của workspace trình bày phương pháp, bảng, biểu đồ và liên kết đến từng run Forrester. Run **Tổng hợp kết quả** có Artifact chứa JSON, CSV và hình. [Workspace cuối kỳ](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/workspace?nw=9cgrrwlwmmw) · [Run tổng hợp và Artifact](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-33469cdc112b10fd1c13/artifacts?nw=9cgrrwlwmmw)
 
 Bộ dữ liệu đầu vào được sinh theo seed. Bản dữ liệu công khai đang chờ cập nhật.
 
