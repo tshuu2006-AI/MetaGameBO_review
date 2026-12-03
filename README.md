@@ -48,6 +48,8 @@ RBF giảm CVaR theo cả hai cách tính trong thiết lập đã thử. Khoả
 
 [Mã chạy Forrester](experiments/kdpp_forrester_comparison.py) · [CSV theo seed](results/kdpp/forrester_scores.csv) · [Nguồn số liệu và môi trường](results/kdpp/provenance.json) · [20 run kiểm chứng trong mục Tổng quan](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/workspace?nw=9cgrrwlwmmw)
 
+Bản chạy lại tải dữ liệu từ Hugging Face và tái lập đúng các chỉ số, dự đoán và log của trainer ở cả 20 lượt huấn luyện. Run tổng hợp chứa bảng đối chiếu và đường dẫn đến từng lượt chạy. [Tổng hợp lần chạy lại trên W&B](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-20f1fb40d20da5ce50dc)
+
 ## Kiểm tra số liệu
 
 Từ thư mục repo trên Ubuntu với Python 3.11, chạy các lệnh sau để dựng lại ba bảng đầy đủ từ CSV, gồm khoảng tin cậy và kết quả chọn λ.
