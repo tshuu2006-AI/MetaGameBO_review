@@ -16,16 +16,14 @@ import platform
 import subprocess
 import sys
 from time import perf_counter
-from urllib.request import urlopen
 
 import numpy as np
 from scipy.stats import t
 import yaml
 
-from experiments import kdpp_smoke as shared
+from experiments import kdpp_data, kdpp_smoke as shared
 
 
-CANDIDATE_FIELDS = ["layout_id", "point_id", "x", "cluster_id"]
 DRAW_FIELDS = ["layout_id", "kernel", "draw", "selected_ids"]
 
 
@@ -241,16 +239,14 @@ def run(output, candidate_source):
     config_bytes = shared.CONFIG.read_bytes()
     config = yaml.safe_load(config_bytes)
     shared.check_metrics(config["B"]["near_pair_distance_lte"])
+    if output.exists():
+        raise FileExistsError(f"Output directory already exists: {output}")
+    source = candidate_source or kdpp_data.KERNEL_CANDIDATES_URL
+    candidates = kdpp_data.download_input(source) if source.startswith("https://") else Path(source).read_bytes()
     output.mkdir(parents=True, exist_ok=False)
     (output / shared.CONFIG.name).write_bytes(config_bytes)
     manifest = output / "candidates.csv"
-    if candidate_source and candidate_source.startswith("https://"):
-        with urlopen(candidate_source, timeout=30) as response:
-            manifest.write_bytes(response.read())
-    elif candidate_source:
-        manifest.write_bytes(Path(candidate_source).read_bytes())
-    else:
-        write_rows(manifest, CANDIDATE_FIELDS, candidate_rows(shared.protocol_layouts(config)))
+    manifest.write_bytes(candidates)
     layouts = list(load_layouts(manifest, config))
     write_rows(output / "draws.csv", DRAW_FIELDS, draw_rows(layouts, config))
     print("Recomputing metrics from raw CSV and enumerating exact references", flush=True)
@@ -258,7 +254,8 @@ def run(output, candidate_source):
     shared.write_json(output / "summary.json", summary)
     save_tables(output, summary)
 
-    sources = [Path(__file__).resolve(), Path(shared.__file__).resolve(), shared.SAMPLER]
+    sources = [Path(__file__).resolve(), Path(shared.__file__).resolve(),
+               Path(kdpp_data.__file__).resolve(), shared.SAMPLER]
     for path in sources:
         snapshot = output / "source" / path.relative_to(shared.ROOT)
         snapshot.parent.mkdir(parents=True, exist_ok=True)
@@ -268,7 +265,7 @@ def run(output, candidate_source):
 
     shared.write_json(output / "metadata.json", {
         "run_id": output.name,
-        "candidate_source": candidate_source or "generated locally from the saved protocol configuration",
+        "candidate_source": source,
         "git_head": git("rev-parse", "HEAD"),
         "git_branch": git("branch", "--show-current"),
         "git_status": git("status", "--short"),
@@ -310,7 +307,8 @@ def main():
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--output", type=Path, help="New directory for one full run")
     action.add_argument("--audit", type=Path, help="Verify a run and recalculate its metrics from disk")
-    parser.add_argument("--candidate-source", help="Local file or HTTPS URL for the fixed candidate CSV")
+    parser.add_argument("--candidate-source",
+                        help="Override the pinned Hugging Face CSV with a local file or HTTPS URL")
     args = parser.parse_args()
     if args.audit is not None:
         if args.candidate_source:

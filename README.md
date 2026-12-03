@@ -61,7 +61,7 @@ python -m experiments.kdpp_report
 
 W&B lưu kết quả với tag `final-kdpp`. Mục **Tổng quan** của workspace trình bày phương pháp, bảng, biểu đồ và liên kết đến từng run Forrester. Run **Tổng hợp kết quả** có Artifact chứa JSON, CSV và hình. [Workspace cuối kỳ](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/workspace?nw=9cgrrwlwmmw) · [Run tổng hợp và Artifact](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-33469cdc112b10fd1c13/artifacts?nw=9cgrrwlwmmw)
 
-Bộ dữ liệu đầu vào được sinh theo seed. Bản dữ liệu công khai đang chờ cập nhật.
+Hai script tự tải dữ liệu đầu vào công khai từ một phiên bản cố định trên Hugging Face. Các file tải về được lưu cùng kết quả của lượt chạy. [Dữ liệu đối chứng k-DPP và Forrester](https://huggingface.co/datasets/Huu-ai/metagamebo-benchmarks/tree/60e9d7b987b864716990b8438e1782303d4cd1ac/kdpp)
 
 <details>
 <summary>Chạy lại thí nghiệm trên CPU</summary>
@@ -76,7 +76,7 @@ git clone https://github.com/Allen0497/MetaGameBO.git runs/kdpp/author
 git -C runs/kdpp/author checkout --detach 489213ddcfbfe275a8b443c0d8b136ef6c36ad2c
 ```
 
-**Lấy mẫu tổng hợp.** Chạy và kiểm tra lại 160.000 lượt lấy mẫu.
+**Lấy mẫu tổng hợp.** Script tải `kdpp/kernel/candidates.csv` và thực hiện 160.000 lượt lấy mẫu.
 
 ```bash
 python -m experiments.kdpp_kernel_comparison --output runs/kdpp/synthetic-replay
@@ -84,11 +84,18 @@ python -m experiments.kdpp_kernel_comparison --audit runs/kdpp/synthetic-replay
 python -m experiments.plot_kdpp_kernel_comparison runs/kdpp/synthetic-replay
 ```
 
-**Forrester.** Dữ liệu được sinh theo seed, với 200 task × 32 điểm. Lệnh đầu chạy thử một cặp trong một epoch. Lệnh sau chạy 60 lượt huấn luyện, mỗi lượt 100 epoch.
+**Forrester.** Script tải `data.npz` từ `kdpp/forrester/seed-50/` đến `seed-59/`. Mỗi file có 200 task × 32 điểm và được dùng chung cho hai kernel. Lệnh đầu tải seed 50 và chạy thử một cặp trong một epoch. Lệnh thứ hai tải đủ 10 seed và chạy 20 lượt huấn luyện, mỗi lượt 100 epoch, với λ = 1 đã chọn trước đó.
 
 ```bash
 python -m experiments.kdpp_forrester_comparison --source runs/kdpp/author \
   --smoke --output runs/kdpp/forrester-smoke
+python -m experiments.kdpp_forrester_comparison --source runs/kdpp/author \
+  --confirmation-only --workers 2 --output runs/kdpp/forrester-confirmation
+```
+
+Bảng và chênh lệch theo cặp nằm trong `confirmation/summary.json` và `confirmation/paired_differences.csv` của thư mục kết quả. Để dựng lại cả bảng chọn λ, chạy chế độ đầy đủ. Chế độ này sinh cục bộ dữ liệu thăm dò seed 0–9 và tải dữ liệu kiểm chứng seed 50–59 từ Hugging Face.
+
+```bash
 python -m experiments.kdpp_forrester_comparison --source runs/kdpp/author \
   --workers 2 --output runs/kdpp/forrester-replay
 ```
