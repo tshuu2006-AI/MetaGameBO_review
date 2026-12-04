@@ -1,14 +1,126 @@
-# MetaGameBO · Đối chứng k-DPP
+# MetaGameBO_review
+
+Reproduction of *MetaGameBO* (hierarchical game-theoretic meta-learning for BO):
+the authors' code and a re-implementation, compared with the paper's baselines on
+Forrester (Table 1) and HPOBench / NAS-Bench-201 / HPO-B (Figure 3).
+
+## Điểm mạnh và điểm yếu của MetaGameBO
+
+Phần này tóm tắt đánh giá của nhóm về bài báo. Mỗi điểm đều có chứng minh hoặc thí nghiệm đi kèm trong repo.
+
+### Điểm mạnh
+
+Ba điểm mạnh nằm trong thư mục [`positive/`](positive):
+- [`Strength_summary.md`](positive/Strength_summary.md): tóm tắt một trang;
+- [`Strength_detailed.md`](positive/Strength_detailed.md): chứng minh đầy đủ và so sánh với các công trình trước;
+- [`strengths.ipynb`](positive/strengths.ipynb): kiểm chứng trên nhiều setting và nhiều seed.
+
+| | Điểm mạnh | Chứng minh | Kiểm chứng trong notebook |
+|---|---|---|---|
+| 1 | Meta-train theo CVaR của loss giữa các task, thay vì loss trung bình như MALIBO, ABLR, FSBO | Mệnh đề 1: CVaR là cận trên cho loss trung bình của mọi nhóm chiếm ít nhất (1 − α) số task meta-training | 26 setting × 50 seed, giữ ở 24/26. Setting gốc: loss nhóm task khó trên task test mới giảm 27 %, đổi lại loss trung bình tăng 16 % |
+| 2 | Trong chế độ lồi mạnh mà bài giả thiết, trò chơi mức task (Equation 5) nhất quán với CVaR | Mệnh đề 3 (Sion's minimax theorem): cân bằng trùng nghiệm CVaR. Mệnh đề 4 (Danskin's theorem): phần mức task của Algorithm 1 là projected subgradient descent trên CVaR. Mệnh đề 5: phần θ của Theorem 1 hội tụ với tốc độ O(1/t), chặt hơn O(log t / t) | 10 setting × 20 seed, giữ ở 10/10. Cân bằng trùng nghiệm CVaR với sai khác ≤ 8·10⁻⁶; cận hội tụ đúng ở 200/200 lần chạy |
+| 3 | Bền hơn khi task mục tiêu có nhiều task khó hơn lúc meta-train (distribution shift) | Hệ quả của Mệnh đề 1 | 26 setting × 50 seed, giữ ở 24/26. Setting gốc: khi target chuyển từ toàn task điển hình sang toàn task khó, loss của mô hình CVaR tăng 0.02, loss của mô hình tối ưu trung bình (ERM) tăng 0.36 |
+
+Phạm vi của các kết quả trên:
+- Bằng chứng là về loss phân loại, chưa phải regret của Bayesian optimization.
+- Điểm mạnh 2 cần top-K chính xác và bước học giảm dần.
+- Điểm mạnh 3: khi tỉ lệ task khó ở target dưới khoảng 40 % (lúc train là 20 %), mô hình tối ưu trung bình vẫn tốt hơn.
+
+Chạy lại: mở `positive/strengths.ipynb` bằng `.venv` của dự án và chạy toàn bộ (khoảng 4 phút trên CPU 4 luồng). Đặt `WANDB_MODE=disabled` nếu không muốn log lên W&B, và `STRENGTHS_QUICK=1` để chạy bản rút gọn.
+
+### Điểm yếu và hướng phát triển
+
+| | Điểm yếu | Bằng chứng | Hướng phát triển |
+|---|---|---|---|
+| 1 | k-DPP với kernel đường chéo không đưa khoảng cách giữa các điểm vào xác suất chọn, nên không thúc đẩy chọn mẫu đa dạng | Mục [Đối chứng k-DPP](#metagamebo--đối-chứng-k-dpp) bên dưới: khi hai điểm cách nhau 0,01, kernel đường chéo vẫn chọn cặp đó với xác suất 33,18 %, kernel RBF chỉ 0,63 %. Trên Forrester, kernel RBF giảm CVaR₀.₈ (cùng trọng số EI) từ 12,35064 xuống 10,47049 | Thay kernel đường chéo bằng kernel RBF, tức bổ sung độ tương đồng theo khoảng cách |
+| 2 | Khả năng tái lập: appendix chứa siêu tham số không có, hồ sơ thí nghiệm gốc đã mất, và hai script công bố không chạy được nguyên trạng | [`DEVIATION_ANALYSIS.md`](DEVIATION_ANALYSIS.md), mục 6 | Các khuyến nghị ở mục 7 của `DEVIATION_ANALYSIS.md` |
+
+## Project layout
+
+```
+models/                     one sub-package per optimizer, with its own components
+  base.py                   BaseOptimizer (box or discrete pool), History, Task, cvar
+  random_search/            Random search
+  gp/                       GP + Expected Improvement
+  lfbo/                     LFBO + weighting.py (Eq. 3 labels/weights, shared by MALIBO/MetaGameBO)
+  pfn/                      PFNs4BO wrapper; PFNs4BO/ = authors' code + pre-trained weights
+  ablr/                     ABLR (meta-learned features + Bayesian linear regression)
+  rgpe/                     RGPE (ranking-weighted GP ensemble)
+  malibo/                   meta_net.py, training.py (meta-training loop), adapters.py, model.py
+  metagamebo_remake/        game.py (CVaR leader, k-DPP follower), kdpp.py, model.py
+  metagamebo_original/      model.py (wrapper); author/ = github.com/Allen0497/MetaGameBO, unchanged
+benchmarks/                 forrester.py, hpobench.py (FCNet), nasbench201.py, hpob.py, common.py
+  data/                     downloaded data (not in git, see below)
+experiments/                analyze_<dataset>.py + common.py (parallel runner, tables, plots)
+visualizer/                 plotting style and extra figures (data, training, distributions)
+results/                    <dataset>_benchmark.md, <dataset>_plot.png, raw/ (per-job JSON cache)
+```
+
+`models.build(name, bounds, seed)` creates any method by its display name
+(`models.METHODS`). MetaBO is not included.
+
+## Running
+
+```
+python -m experiments.analyze_forrester        # Table 1   -> results/forrester_*
+python -m experiments.analyze_hpobench         # Figure 3  -> results/hpobench_*
+python -m experiments.analyze_nasbench201      #           -> results/nasbench201_*
+python -m experiments.analyze_hpob             #           -> results/hpob_*
+python -m experiments.author_forrester_ablation   # authors' code, flag by flag -> results/forrester_author_ablation.md
+```
+
+Every job is cached in `results/raw/<dataset>/`; an interrupted run resumes, and
+`--report-only` rebuilds the table and figure. Useful options: `--seeds`,
+`--methods`, `--groups` (subset of targets / search spaces), `--budget`, `--workers`.
+
+Checkpoints (HPOBench, NAS-Bench-201, HPO-B): a running job keeps
+`results/raw/<dataset>/<job>.ckpt.pkl` (state after meta-training, finished target
+problems, and the BO run in progress every 5 minutes; `METAGAMEBO_CKPT_SECONDS`
+changes the interval). Running the same command again continues unfinished jobs
+from there; `--rerun` starts from scratch. `METAGAMEBO_RESULTS` moves the results
+folder (used by `kaggle_run.py` to write straight into the Kaggle output).
+`--noisy` (HPOBench, NAS-Bench-201) evaluates one random training seed per step
+and scores the incumbent by its mean value; results go to `<dataset>_noisy_*`.
+`--discrete` (HPO-B) chooses among the tabulated evaluations of each test dataset
+instead of the surrogate, as the MALIBO / MetaGameBO code does; results go to
+`hpob_discrete_*` (`--budget 105` = 5 initial points + 100 steps, the MALIBO protocol).
+
+`DEVIATION_ANALYSIS.md` compares the paper's evaluation with this reproduction.
+
+## Metrics
+
+**Forrester (Table 1)** reports a classifier loss, as the authors confirmed: per
+meta task `task_loss = sum_i w_i BCE(p_i, z_i) / n` on a random 20% of the pooled
+reweighted meta-training samples (split by sample), `Average = mean over tasks`,
+`CVaR = mean of the max(1, int(M (1 - 0.8)))` largest task losses (author
+`meta_learning/trainer.py`, lines 412-432). It is not a regret and can exceed 1.
+Methods without meta-training (Random, GP, LFBO, PFN) are fitted per task on the
+task's training points and evaluated with their probability `P(f(x) < tau)`.
+Setting: 200 tasks x 32 points, 100 epochs, batch 10 (author `run_forrester.py`).
+
+**AutoML benchmarks (Figure 3)** report normalised simple regret over 500 steps
+(mean ± s.e. over target tasks x seeds), plus CVaR0.8 of the final regret.
+
+## Data
+
+`benchmarks/data/` (≈ 4.3 GB):
+- `fcnet/`, `nasbench201/`: Syne Tune blackbox repository
+  (huggingface.co/datasets/synetune/blackbox-repository); the original HPOBench /
+  NAS-Bench-201 download links are dead.
+- `hpob-data/`, `saved-surrogates/`: github.com/sebastianpinedaar/hpo-data
+  (HPO-B v3); `hpob_cache/` is built by `benchmarks.hpob.prepare()`.
+
+## MetaGameBO · Đối chứng k-DPP
 
 Kho mã của nhóm tái lập kết quả MetaGameBO trên Forrester và các bộ benchmark AutoML. Nhánh này kiểm tra liệu **đưa khoảng cách giữa các điểm vào kernel k-DPP có giúp chọn mẫu đa dạng hơn và cải thiện MetaGameBO trên Forrester** hay không. [Bài báo](paper.pdf) · [Phân tích tái lập của nhóm](DEVIATION_ANALYSIS.md)
 
-## Hạn chế và hướng phát triển
+### Hạn chế và hướng phát triển
 
 Với kernel đường chéo, xác suất chọn một tập chỉ phụ thuộc vào trọng số của các điểm trong tập. Nếu giữ nguyên trọng số, đưa hai điểm lại gần nhau vẫn cho cùng xác suất đồng chọn. Kernel RBF bổ sung độ tương đồng theo khoảng cách. Với một cặp điểm, độ tương đồng càng cao thì định thức của cặp càng nhỏ.
 
-## Kết quả
+### Kết quả
 
-### 1. Xác suất chọn cặp A–B
+#### 1. Xác suất chọn cặp A–B
 
 Giữ A và C cố định, dịch B về phía A. Mỗi kernel lấy 10.000 mẫu ở mỗi khoảng cách. Xác suất lý thuyết của kernel đường chéo luôn là 33,333%.
 
@@ -22,7 +134,7 @@ Giữ A và C cố định, dịch B về phía A. Mỗi kernel lấy 10.000 m�
 
 [Mã lấy mẫu](experiments/kdpp_kernel_comparison.py) · [CSV số lần chọn cặp](results/kdpp/pair_selection.csv) · [Run lấy mẫu](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-0d270de783f857bf32ee?nw=9cgrrwlwmmw)
 
-### 2. Độ phủ trên dữ liệu có cụm
+#### 2. Độ phủ trên dữ liệu có cụm
 
 Mỗi mẫu gồm 4 điểm chọn từ 4 cụm, mỗi cụm có 8 điểm. Một cặp được tính là gần khi khoảng cách không quá 0,02. Bảng lấy trung bình trên 10 seed, với 1.000 mẫu cho mỗi điều kiện.
 
@@ -34,7 +146,7 @@ Mỗi mẫu gồm 4 điểm chọn từ 4 cụm, mỗi cụm có 8 điểm. Mộ
 
 [Cấu hình lấy mẫu](configs/kdpp_phase2.yaml) · [CSV theo seed](results/kdpp/cluster_diversity.csv) · [Run lấy mẫu](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-0d270de783f857bf32ee?nw=9cgrrwlwmmw)
 
-### 3. MetaGameBO trên Forrester
+#### 3. MetaGameBO trên Forrester
 
 Nhóm thay kernel trong bước tính xác suất biên của mã tác giả. Mỗi cặp chạy dùng chung dữ liệu, khởi tạo và tập validation. Nhóm chọn λ = 1 trên seed 0–9, rồi kiểm chứng trên 10 cặp seed mới, từ 50 đến 59.
 
@@ -50,7 +162,7 @@ RBF giảm CVaR theo cả hai cách tính trong thiết lập đã thử. Khoả
 
 Bản chạy lại tải dữ liệu từ Hugging Face và tái lập đúng các chỉ số, dự đoán và log của trainer ở cả 20 lượt huấn luyện. Run tổng hợp chứa bảng đối chiếu và đường dẫn đến từng lượt chạy. [Tổng hợp lần chạy lại trên W&B](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-20f1fb40d20da5ce50dc)
 
-## Kiểm tra số liệu
+### Kiểm tra số liệu
 
 Từ thư mục repo trên Ubuntu với Python 3.11, chạy các lệnh sau để dựng lại ba bảng đầy đủ từ CSV, gồm khoảng tin cậy và kết quả chọn λ.
 
@@ -112,6 +224,6 @@ python -m experiments.kdpp_report --evidence runs/kdpp/replay-evidence
 
 </details>
 
-## Thực nghiệm chung của nhóm
+### Thực nghiệm chung của nhóm
 
 Các thực nghiệm Forrester, HPOBench, NAS-Bench-201 và HPO-B có thể chạy qua [notebook](metagamebo.ipynb) hoặc [script Kaggle](kaggle_run.py). Với Forrester, nhóm đánh giá classifier loss và CVaR trên task loss. Với các benchmark AutoML, nhóm đánh giá normalized regret. [Hướng dẫn trên nhánh Kaggle](https://github.com/tshuu2006-AI/MetaGameBO_review/tree/kaggle#running)
