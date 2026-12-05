@@ -1,0 +1,7 @@
+variant,metric,paired_n,incompatible_pairs,mean_paired_difference,se_paired_difference,ci95_low,ci95_high,improvement_percent,wins,losses,ties
+E,val_avg,0,0,,,,,,0,0,0
+E,val_cvar,0,0,,,,,,0,0,0
+I20,val_avg,0,0,,,,,,0,0,0
+I20,val_cvar,0,0,,,,,,0,0,0
+I21,val_avg,0,0,,,,,,0,0,0
+I21,val_cvar,0,0,,,,,,0,0,0

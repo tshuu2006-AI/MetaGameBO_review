@@ -1,0 +1,319 @@
+{
+  "entity": "phuochcmusfit-university-of-science-hcm-vnu",
+  "project": "metagamebo-midterm-2026",
+  "base_url": "https://api.forge.coreweave.com",
+  "runs": [
+    {
+      "run_id": "evidence-0f6ddbf701c37dac0b5e71e4",
+      "variant": "E",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\results version 2.zip",
+          "entry": "results/forrester_v2/466f636becb36d5f/seed0.json",
+          "sha256": "246af240401127b93e35e933e5659dbc5fd123b03cd815b618225359d56ee3e6"
+        },
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+          "entry": "results/forrester_v2/466f636becb36d5f/seed0.json",
+          "sha256": "246af240401127b93e35e933e5659dbc5fd123b03cd815b618225359d56ee3e6"
+        },
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "project/seeded_results/controlled/kl_dro_v1/seed0.json",
+          "sha256": "fc42926cde47f9a945710eb821e805389fdb2c900e58613cdd5b84f9294ebdb7"
+        }
+      ],
+      "metrics_id": "4fab3eb590aa922b1b1390e3f741702f140313f5c0cd6c304e0574553257647e"
+    },
+    {
+      "run_id": "evidence-c581082757420037c24ea2c0",
+      "variant": "I20",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\results version 2.zip",
+          "entry": "results/forrester_v2/8d8d5720703f675c/seed0.json",
+          "sha256": "96de05966497c1be972ed333a56abc36abd2c013db0ff3bd07bf83ea263d3bbe"
+        },
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+          "entry": "results/forrester_v2/8d8d5720703f675c/seed0.json",
+          "sha256": "96de05966497c1be972ed333a56abc36abd2c013db0ff3bd07bf83ea263d3bbe"
+        },
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "project/seeded_results/controlled/kl_dro_v2/seed0.json",
+          "sha256": "ce88fc971e2f171647a842a668b4860610591668d054edfc52b23bf01fa6bf17"
+        }
+      ],
+      "metrics_id": "00712e23ebc95cef71064a2e6ae69e83349f14cb7048a7fe4b83292cfac4f5f0"
+    },
+    {
+      "run_id": "evidence-521213e45763d32a4888e85a",
+      "variant": "A",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\results version 2.zip",
+          "entry": "results/forrester_v2/9d794b1bba1e2c70/seed0.json",
+          "sha256": "4377f31ac1f649a2efc965c8076ce26bed7b2e05850d5c01d3f15f0db3d23720"
+        },
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+          "entry": "results/forrester_v2/9d794b1bba1e2c70/seed0.json",
+          "sha256": "4377f31ac1f649a2efc965c8076ce26bed7b2e05850d5c01d3f15f0db3d23720"
+        },
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "project/seeded_results/controlled/remake_cvar_kde/seed0.json",
+          "sha256": "d0d9bafa10c981c5ecdaae050c2f79ae6d8bd96a84847a28669b83df3be451ac"
+        }
+      ],
+      "metrics_id": "b7b684621a3be2a3b707556ee92baf26461396ae561a8ffbd452c06bcab48f07"
+    },
+    {
+      "run_id": "evidence-24cc809f1f746eca354c12fd",
+      "variant": "F",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+          "entry": "results/forrester_v2/2b00a184d80c8482/seed0.json",
+          "sha256": "d9f96a9e723c33e52cee41b6a066c9c94784e4a75388c6b7ba3f613267bdd8e1"
+        }
+      ],
+      "metrics_id": "a156a5a5d661dfcaf98de202fb58c2a118c3ceb1844f68ea1cb1e66d27fbb0fc"
+    },
+    {
+      "run_id": "evidence-4857e514cf4a0208eedf8504",
+      "variant": "I21",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+          "entry": "results/forrester_v2/42299c13019b92af/seed0.json",
+          "sha256": "316077059ae4559e68c01d81a7b03a7e9247706e784699d8b377be5354a1bc14"
+        },
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "project/seeded_results/controlled/kl_dro_v2_1/seed0.json",
+          "sha256": "f4d201722ac82840b3a8dc0cbc2033dbe26c076e4acf1dd8aad49cd9e3d2e642"
+        }
+      ],
+      "metrics_id": "831732e4e8d7435e4fa0b3a8c35d799a8d917297eaa6dc99852eaf0b8d875d8a"
+    },
+    {
+      "run_id": "evidence-25f26941ca6cceecfb5102cc",
+      "variant": "B",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+          "entry": "results/forrester_v2/7cf14d12693af992/seed0.json",
+          "sha256": "642b17b2ac996cdaf74c8ea9bf9f7909f52766aa0439aa2a687823e4365326b4"
+        }
+      ],
+      "metrics_id": "65a4ce5550ec1041ae5ca2cac0ea5b4e66aa95759fdc63f1df6671eee153ed76"
+    },
+    {
+      "run_id": "evidence-3dd69df970dca141887fd8bd",
+      "variant": "G",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+          "entry": "results/forrester_v2/aa88233628e27220/seed0.json",
+          "sha256": "10dbcf8c789e0dff38266d9bec2fd6bcbe3d4df1adcde296f523690370495c71"
+        }
+      ],
+      "metrics_id": "ceccd43777bc1e6b29aed5637bdb4e82d7afe83d348311bdf0deeaa0dbcd3d42"
+    },
+    {
+      "run_id": "evidence-f48813836d95ec202b78a81f",
+      "variant": "H",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+          "entry": "results/forrester_v2/dd5b4a2da6b90e20/seed0.json",
+          "sha256": "79f33dba9fd0fd0390062582f96036a7ca7ac2e5769f6e671893950a900b779b"
+        }
+      ],
+      "metrics_id": "885cb4a09be5de105258b1d7daacdf172786f9f0a33a1ca7d111e68f24a5a1ca"
+    },
+    {
+      "run_id": "evidence-467de3a533e69a09c83d66f0",
+      "variant": "G",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "results/forrester_v2/35c0feb5b76d949f/seed0.json",
+          "sha256": "6995e397bcf66631f95841b18a3f56ab2edc575b2c041040c292a913fbef326d"
+        }
+      ],
+      "metrics_id": "61b13e1e9c70c7595eebfff8f43a0b86f35471ccee7ec5257a3d4745dc58d1f5"
+    },
+    {
+      "run_id": "evidence-06df3bf956e711074151ec6c",
+      "variant": "H",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "results/forrester_v2/b71c176ed99e5722/seed0.json",
+          "sha256": "18dd27cfe0a472a6c06f03074b18029e1203f465388eb241f55fc7c38941edf1"
+        }
+      ],
+      "metrics_id": "f1846ba1460aea8dbe80b065961d04af68b1658d648e5469cc73a43fb9cd168b"
+    },
+    {
+      "run_id": "evidence-a53fe54b5fee9d7aa374dbac",
+      "variant": "I21",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "results/forrester_v2/d5edbb6d12d77c10/seed0.json",
+          "sha256": "2f7f4859c364f9420ca093b9402405dd4b31ea9619280184b8e0b6e8dfceaedb"
+        }
+      ],
+      "metrics_id": "627af77c76c007dd343078c1512400ffe11cc9a32c5242271703566bddd0c2bc"
+    },
+    {
+      "run_id": "evidence-4d37d9ba321b43c89e6e92b8",
+      "variant": "F",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "results/forrester_v2/daaa37704ff214c1/seed0.json",
+          "sha256": "e4d54af44f4f3885ac1f855f757fb3cd1903d9871c50370ab44bdad1b3c3084e"
+        }
+      ],
+      "metrics_id": "d69328c7ce32ecc93a87accb9a27f870e997e20114ae48e23441d28851054a2f"
+    },
+    {
+      "run_id": "evidence-62720eedeef0e36f40e56095",
+      "variant": "A",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "results/forrester_v2/ee2868089dcc859c/seed0.json",
+          "sha256": "e536f5197e31fa2f0b3fc91ba9e7515825064258b43a164416fbbfe8db089052"
+        }
+      ],
+      "metrics_id": "1bdf14c9a65e2fb94e2f39cb5f9443f0f69b23a0189d1ded9ddebef86ca9dcfd"
+    },
+    {
+      "run_id": "evidence-0a387e564ab3375d490373b7",
+      "variant": "B",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1 10seeds.zip",
+          "entry": "results/forrester_v2/fdc8a35cd74b8739/seed0.json",
+          "sha256": "209408411c7d8bd84aa6142dd9222f8b35fe143b4ae27ef212aa58255df5935d"
+        }
+      ],
+      "metrics_id": "63273588a3f7a476e88e5baf0f3ca68c7be8e4cd41837aa52a1cb68ad1719e59"
+    }
+  ],
+  "excluded": [
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s0.json",
+      "reason": "missing variant, seed or configuration"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s1.json",
+      "reason": "missing variant, seed or configuration"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s2.json",
+      "reason": "missing variant, seed or configuration"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s3.json",
+      "reason": "missing variant, seed or configuration"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s4.json",
+      "reason": "missing variant, seed or configuration"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s5.json",
+      "reason": "missing variant, seed or configuration"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s6.json",
+      "reason": "missing variant, seed or configuration"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s7.json",
+      "reason": "missing variant, seed or configuration"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s8.json",
+      "reason": "missing variant, seed or configuration"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s9.json",
+      "reason": "missing variant, seed or configuration"
+    }
+  ],
+  "note": "No training is executed. Archive filenames do not determine completed seed counts. Raw evidence is attached per run, not entire ZIP datasets."
+}

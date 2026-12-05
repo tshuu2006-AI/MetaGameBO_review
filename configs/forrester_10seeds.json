@@ -1,0 +1,23 @@
+{
+  "benchmark": "forrester",
+  "stage": "meta_training_only",
+  "main_variants": ["A", "E", "I20", "I21"],
+  "optional_variants": ["C", "D"],
+  "seeds": [0,1,2,3,4,5,6,7,8,9],
+  "n_tasks": 200,
+  "n_per_task": 32,
+  "iterations": 2000,
+  "labeling": "lfbo",
+  "logging_interval": 50,
+  "evaluation": "final all-available-task weighted BCE; CVaR0.8",
+  "protocols": {
+    "controlled": {"split": "original observation ID", "cvar": "fractional_tail", "gradient_clip": 1.0},
+    "historical": {"split": "pooled LFBO rows", "cvar": "historical_top_floor", "gradient_clip": null}
+  },
+  "notes": [
+    "Executable configuration is introspected from current MetaTrainConfig/MetaNet/GameConfig and exported per run.",
+    "I20 is V2: T_end=0.75, uniform_mix=0.20. I21 is V2.1: T_end=0.25, uniform_mix=0.05. No tuning.",
+    "Historical seed7 has no held-out rows for task173; retain exact split and expose the 199-task evaluation denominator. Controlled has validation for all 200 tasks.",
+    "Do not pool results across protocols or use best-iteration metrics in place of final metrics."
+  ]
+}

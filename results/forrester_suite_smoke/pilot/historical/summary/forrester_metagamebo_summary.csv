@@ -1,0 +1,5 @@
+variant,seeds,expected,failed,incomplete,invalid,train_avg_mean,train_avg_se,train_cvar_mean,train_cvar_se,held_out_avg_mean,held_out_avg_se,held_out_cvar_mean,held_out_cvar_se,ess_mean,ess_se,normalized_ess_mean,normalized_ess_se,entropy_mean,entropy_se,max_weight_mean,max_weight_se,min_weight_mean,min_weight_se,runtime_mean,runtime_se,ess_activation_logged_fraction_mean,ess_activation_logged_fraction_se
+A,0,1,1,0,0,,,,,,,,,,,,,,,,,,,,,,
+E,0,1,1,0,0,,,,,,,,,,,,,,,,,,,,,,
+I20,0,1,1,0,0,,,,,,,,,,,,,,,,,,,,,,
+I21,0,1,1,0,0,,,,,,,,,,,,,,,,,,,,,,

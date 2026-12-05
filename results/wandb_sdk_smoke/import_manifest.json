@@ -1,0 +1,25 @@
+{
+  "entity": "local-verification",
+  "project": "retrospective-import-smoke",
+  "base_url": "https://api.forge.coreweave.com",
+  "runs": [
+    {
+      "run_id": "evidence-0f6ddbf701c37dac0b5e71e4",
+      "variant": "E",
+      "seed": 0,
+      "status": "success",
+      "protocol": "controlled",
+      "pilot": false,
+      "sources": [
+        {
+          "archive": "D:\\24TNT1\\HK5\\ML\\results version 2.zip",
+          "entry": "results/forrester_v2/466f636becb36d5f/seed0.json",
+          "sha256": "246af240401127b93e35e933e5659dbc5fd123b03cd815b618225359d56ee3e6"
+        }
+      ],
+      "metrics_id": "4fab3eb590aa922b1b1390e3f741702f140313f5c0cd6c304e0574553257647e"
+    }
+  ],
+  "excluded": [],
+  "note": "No training is executed. Archive filenames do not determine completed seed counts. Raw evidence is attached per run, not entire ZIP datasets."
+}

@@ -1,0 +1,58 @@
+{
+  "forrester": {
+    "json_results": 70,
+    "failed_json": [],
+    "checkpoints_ignored": 0,
+    "jobs_by_method": {
+      "GP": 10,
+      "LFBO": 10,
+      "MALIBO": 10,
+      "MetaGameBO (original)": 10,
+      "MetaGameBO (remake)": 10,
+      "PFN": 10,
+      "Random": 10
+    }
+  },
+  "hpob_discrete": {
+    "json_results": 155,
+    "failed_json": [],
+    "checkpoints_ignored": 0,
+    "jobs_by_method": {
+      "ABLR": 80,
+      "MALIBO": 58,
+      "PFN": 17
+    }
+  },
+  "hpobench": {
+    "json_results": 360,
+    "failed_json": [],
+    "checkpoints_ignored": 0,
+    "jobs_by_method": {
+      "ABLR": 40,
+      "GP": 40,
+      "LFBO": 40,
+      "MALIBO": 40,
+      "MetaGameBO (original)": 40,
+      "MetaGameBO (remake)": 40,
+      "PFN": 40,
+      "Random": 40,
+      "RGPE": 40
+    }
+  },
+  "nasbench201": {
+    "json_results": 270,
+    "failed_json": [],
+    "checkpoints_ignored": 0,
+    "jobs_by_method": {
+      "ABLR": 30,
+      "GP": 30,
+      "LFBO": 30,
+      "MALIBO": 30,
+      "MetaGameBO (original)": 30,
+      "MetaGameBO (remake)": 30,
+      "PFN": 30,
+      "Random": 30,
+      "RGPE": 30
+    }
+  }
+}

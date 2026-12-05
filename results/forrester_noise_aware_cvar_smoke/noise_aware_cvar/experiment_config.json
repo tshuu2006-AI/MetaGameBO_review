@@ -1,0 +1,30 @@
+{
+  "schema": "forrester-noise-aware-cvar-v1",
+  "experiment": "N2",
+  "mode": "noise_aware",
+  "beta": 0.9,
+  "beta_v": 0.9,
+  "gamma": 0.5,
+  "warmup": 1,
+  "alpha_train": 0.8,
+  "alpha_evaluation": 0.8,
+  "seeds": [
+    0
+  ],
+  "iterations": 3,
+  "n_source_tasks": 200,
+  "observations_per_task": 32,
+  "learning_rate": 0.001,
+  "logging_interval": 50,
+  "bo_budget": 0,
+  "dataset": "Forrester only",
+  "training_branch": "MetaGameBO Remake hard CVaR-KDE + unchanged k-DPP follower",
+  "sources_sha256": {
+    "benchmarks/forrester.py": "d8cd8fcd5d4e97064ddf3b3136f9a608e6a2db097d7da8abd3b750616a63cde3",
+    "models/malibo/training.py": "98fba4bdaff1ac6d88aec83eb735efffd40143dc34b82f5bf82d592efc3433a0",
+    "models/metagamebo_remake/game.py": "f87ffec9765d6bae2e49f3750a4e4ca68144c653619a4e75e74715f99bef6c67",
+    "models/metagamebo_remake/model.py": "6f80641a73f66b1d4b883ef01d791212bcabe21576144589e736ffa25f22e412",
+    "models/metagamebo_remake/kdpp.py": "bdee4d8e84c61a16a97521e501d3fee67309a4e81f57089b92fbf0da4e441d3f",
+    "models/lfbo/weighting.py": "d6233da786848a2d81dbc33a4d164866480a98657a71bef0599a7c6383128674"
+  }
+}

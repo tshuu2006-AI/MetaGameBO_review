@@ -1,0 +1,51 @@
+{
+  "schema": "forrester-10seeds-v1",
+  "variant": "A",
+  "protocol": "historical",
+  "split_mode": "row",
+  "cvar_definition": "historical_top_floor",
+  "n_tasks": 3,
+  "n_per_task": 32,
+  "iters": 3,
+  "local_max_iters": 2,
+  "local_patience": 1,
+  "local_tol": 1e-06,
+  "lr": 0.001,
+  "gamma": 0.3333333333333333,
+  "weighting": "lfbo",
+  "val_frac": 0.2,
+  "emb_weight": 0.1,
+  "alpha": 0.8,
+  "net": {
+    "hidden": 4,
+    "num_layers": 2,
+    "num_features": 2,
+    "emb_noise": 0.1
+  },
+  "dtype": "torch.float64",
+  "grad_clip": null,
+  "follower": {
+    "frac": 0.4,
+    "eta": 0.1,
+    "is_grad": true,
+    "kernel": "diag"
+  },
+  "leader": "cvar_kde",
+  "policy": null,
+  "log_every": 1,
+  "stage": "meta_training_only",
+  "pilot": true,
+  "sources": {
+    "models/malibo/training.py": "1ac47019aec9e654a0119c804e977a4eaf33be3d85de213d97469ae6fa09f8f0",
+    "models/malibo/runtime.py": "7f77426ef6dc984f0cf5f8add3e01f5dc0323a24e8283f78714ff91b72609e59",
+    "models/malibo/meta_net.py": "dfc5dcadbb6af0c4843798424417ad40f7d0641d66dbef25ec4924cb777ed822",
+    "models/metagamebo_remake/model.py": "84806d0e770409733433fb26d768c937f82a379fd36934825dde515248ebd7de",
+    "models/metagamebo_remake/task_weighting.py": "9bb08a1b027b1d290bde9772c1c41a5b13197917370917e58b2e9134c6910fcb",
+    "models/metagamebo_remake/game.py": "ed7f7e7b6379ac527c3afba79e690ec43d557be574ee40226a55af9cf55d5242",
+    "models/metagamebo_remake/kdpp.py": "c26138503f26c6811b9ec878484374ef549ab66d6842375c01b4a64cabb8a9fc",
+    "models/lfbo/weighting.py": "d6233da786848a2d81dbc33a4d164866480a98657a71bef0599a7c6383128674",
+    "models/metrics.py": "c8b72e0c16d80ca0cf871cb96d9aee844a4ed37d50746d8e6948f51a7f83673c",
+    "models/base.py": "e07a7a90df1346257b1337ec8c62e2f9f64879d4b8dfc46d093055cef9a9f9cb",
+    "benchmarks/forrester.py": "d8cd8fcd5d4e97064ddf3b3136f9a608e6a2db097d7da8abd3b750616a63cde3"
+  }
+}

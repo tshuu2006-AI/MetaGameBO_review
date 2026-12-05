@@ -3,3 +3,6 @@ __pycache__/
 benchmarks/data/
 results/raw/
 models/pfn/PFNs4BO/pfns4bo/final_models/*.pt
+dataset/
+./benchmarks/
+.venv/

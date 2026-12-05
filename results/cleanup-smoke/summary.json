@@ -1,0 +1,40 @@
+{
+  "methods": [
+    "MALIBO",
+    "PFN",
+    "MetaGameBO (original)",
+    "MetaGameBO (remake)"
+  ],
+  "seeds": 1,
+  "budget": 6,
+  "method_kwargs": {
+    "MALIBO": {
+      "iters": 200
+    },
+    "PFN": {
+      "meta_epochs": 2,
+      "device": "cpu"
+    },
+    "ABLR": {
+      "iters": 40
+    },
+    "MetaGameBO (original)": {
+      "epochs": 10
+    },
+    "MetaGameBO (remake)": {
+      "iters": 200
+    }
+  },
+  "meta_tasks": 40,
+  "points_per_meta_task": 32,
+  "target_tasks": 3,
+  "successful_jobs": 4,
+  "failed_jobs": [],
+  "pfn": {
+    "mean_first": 0.14888418112618027,
+    "mean_final": 0.10653112683323501,
+    "improved_runs": 1,
+    "total_runs": 3,
+    "nonincreasing": true
+  }
+}

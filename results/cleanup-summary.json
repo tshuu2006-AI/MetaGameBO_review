@@ -1,0 +1,11 @@
+{
+  "backup": "D:\\24TNT1\\HK5\\ML\\Final-backup-before-cleanup-20261119",
+  "runtime_git_candidate_files": 70,
+  "runtime_git_candidate_bytes": 386957,
+  "reference_json_files": 855,
+  "archived_checkpoints": 21,
+  "reference_reports": 4,
+  "pytest_passed": 18,
+  "post_cleanup_smoke_successful_jobs": 4,
+  "benchmark_inputs_present": false
+}

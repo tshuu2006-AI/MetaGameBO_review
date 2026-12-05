@@ -1,0 +1,48 @@
+{
+  "version": "forrester-controlled-v2.1",
+  "variant": "A",
+  "policy": {
+    "score_mode": "excess_loss",
+    "normalize": true,
+    "scale_floor": 0.05,
+    "z_clip": 3.0,
+    "epsilon": 1e-08,
+    "uniform_mix": 0.2,
+    "t_start": 2.0,
+    "t_end": 0.75,
+    "temperature_max": 100.0,
+    "ess_ratio": 0.5,
+    "small_task_ess_ratio": 0.75,
+    "adaptive_ess": true,
+    "bisection_max_iterations": 50,
+    "ess_tolerance": 1e-06
+  },
+  "protocol": "controlled",
+  "iters": 10,
+  "n_tasks": 8,
+  "n_per_task": 12,
+  "local_max_iters": 20,
+  "local_patience": 5,
+  "grad_clip": 1.0,
+  "device": "auto",
+  "log_every": 1,
+  "bo_budget": 0,
+  "bo_targets": 3,
+  "pilot": true,
+  "network": {
+    "hidden": 16,
+    "num_layers": 3,
+    "num_features": 4
+  },
+  "lr": 0.001,
+  "weighting": "lfbo",
+  "val_frac": 0.2,
+  "emb_weight": 0.1,
+  "follower": {
+    "frac": 0.4,
+    "eta": 0.1,
+    "is_grad": true,
+    "kernel": "diag"
+  },
+  "source_digest": "f7838934d2a5ae77c8e581a318829370f0a089a37424166246790bc0587f7778"
+}

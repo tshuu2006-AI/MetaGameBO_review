@@ -1,0 +1,181 @@
+{
+  "historical_seed_list": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "seed_conclusion": "0..9 verified in historical raw JSON",
+  "reference_reports": [
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/forrester_benchmark.md"
+    }
+  ],
+  "runs": [
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s0.json",
+      "seed": 0,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s1.json",
+      "seed": 1,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s2.json",
+      "seed": 2,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s3.json",
+      "seed": 3,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s4.json",
+      "seed": 4,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s5.json",
+      "seed": 5,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s6.json",
+      "seed": 6,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s7.json",
+      "seed": 7,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s8.json",
+      "seed": 8,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results.zip",
+      "entry": "results/kl_dro_T2_0.25_v1/raw/forrester/MetaGameBO__remake__s9.json",
+      "seed": 9,
+      "decision": "reference_only",
+      "reason": "historical JSON lacks complete configuration/source metadata"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results version 2.zip",
+      "entry": "results/forrester_v2/466f636becb36d5f/seed0.json",
+      "variant": "E",
+      "seed": 0,
+      "status": "success",
+      "decision": "duplicate_success_preserved"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results version 2.zip",
+      "entry": "results/forrester_v2/8d8d5720703f675c/seed0.json",
+      "variant": "I20",
+      "seed": 0,
+      "status": "success",
+      "decision": "duplicate_success_preserved"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\results version 2.zip",
+      "entry": "results/forrester_v2/9d794b1bba1e2c70/seed0.json",
+      "variant": "A",
+      "seed": 0,
+      "status": "success",
+      "decision": "duplicate_success_preserved"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+      "entry": "results/forrester_v2/2b00a184d80c8482/seed0.json",
+      "variant": "F",
+      "seed": 0,
+      "status": "success",
+      "decision": "not_selected"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+      "entry": "results/forrester_v2/42299c13019b92af/seed0.json",
+      "variant": "I21",
+      "seed": 0,
+      "status": "success",
+      "decision": "duplicate_success_preserved"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+      "entry": "results/forrester_v2/466f636becb36d5f/seed0.json",
+      "variant": "E",
+      "seed": 0,
+      "status": "success",
+      "decision": "duplicate_success_preserved"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+      "entry": "results/forrester_v2/7cf14d12693af992/seed0.json",
+      "variant": "B",
+      "seed": 0,
+      "status": "success",
+      "decision": "not_selected"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+      "entry": "results/forrester_v2/8d8d5720703f675c/seed0.json",
+      "variant": "I20",
+      "seed": 0,
+      "status": "success",
+      "decision": "duplicate_success_preserved"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+      "entry": "results/forrester_v2/9d794b1bba1e2c70/seed0.json",
+      "variant": "A",
+      "seed": 0,
+      "status": "success",
+      "decision": "duplicate_success_preserved"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+      "entry": "results/forrester_v2/aa88233628e27220/seed0.json",
+      "variant": "G",
+      "seed": 0,
+      "status": "success",
+      "decision": "not_selected"
+    },
+    {
+      "archive": "D:\\24TNT1\\HK5\\ML\\result version 2.1.zip",
+      "entry": "results/forrester_v2/dd5b4a2da6b90e20/seed0.json",
+      "variant": "H",
+      "seed": 0,
+      "status": "success",
+      "decision": "not_selected"
+    }
+  ]
+}

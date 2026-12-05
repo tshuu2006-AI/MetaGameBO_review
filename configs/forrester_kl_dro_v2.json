@@ -1,0 +1,20 @@
+{
+  "protocol": "controlled",
+  "benchmark": "forrester",
+  "primary_variants": ["A", "E", "I"],
+  "pilot": {"seeds": 1, "n_tasks": 8, "n_per_task": 12, "iters": 10, "local_max_iters": 20},
+  "main": {"seeds": 3, "n_tasks": 200, "n_per_task": 32, "iters": 2000, "local_max_iters": 2000},
+  "variant_presets": {
+    "A": "CVaR-KDE",
+    "B": "uniform tasks; same k-DPP follower",
+    "C": "raw loss, fixed T=2, no normalization, no clipping, no mixture, no ESS",
+    "D": "signed excess loss, fixed T=2, no normalization, no clipping, no mixture, no ESS",
+    "E": "V1 task policy: signed excess, std+1e-8, cosine 2 to 0.25, no mixture or ESS",
+    "F": "signed excess, scale_floor=0.05, z_clip=3, cosine 2 to 0.75",
+    "G": "F + uniform_mix=0.2",
+    "H": "F + adaptive ESS",
+    "I": "F + uniform_mix=0.2 + adaptive ESS"
+  },
+  "ess": {"ess_ratio": 0.5, "small_task_ess_ratio": 0.75, "temperature_max": 100.0, "bisection_max_iterations": 50, "ess_tolerance": 1e-6},
+  "note": "Reference manifest; executable presets are ablation_config() and the CLI. No benchmark-specific tuning. Pilot is not a publishable metric."
+}

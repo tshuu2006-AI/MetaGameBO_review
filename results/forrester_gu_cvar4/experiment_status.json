@@ -1,0 +1,18 @@
+{
+  "completed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "missing_seeds": [],
+  "method": "gu_cvar",
+  "config_id": "9817dbe91c3ccd30ac89f46e11eb488d80af701c9c61fc5acf14a4cf1b47879d",
+  "baseline": "disabled"
+}

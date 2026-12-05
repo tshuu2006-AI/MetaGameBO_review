@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "variant": "B",
+      "successful": 1,
+      "failed": 0,
+      "incomplete": 0,
+      "failed_seeds": [],
+      "incomplete_seeds": [],
+      "average_loss_mean": 0.592786010541442,
+      "average_loss_se": null,
+      "cvar_0.8_mean": 0.785687568231291,
+      "cvar_0.8_se": null,
+      "runtime_seconds_mean": 2.610000000000582,
+      "runtime_seconds_se": null
+    }
+  ],
+  "paired": [
+    {
+      "variant": "B",
+      "baseline": "A",
+      "metric": "average_loss",
+      "paired_n": 0,
+      "mean_difference": null,
+      "se_difference": null
+    },
+    {
+      "variant": "B",
+      "baseline": "A",
+      "metric": "cvar_0.8",
+      "paired_n": 0,
+      "mean_difference": null,
+      "se_difference": null
+    }
+  ],
+  "metric": "held-out weighted BCE; NOT BO regret"
+}

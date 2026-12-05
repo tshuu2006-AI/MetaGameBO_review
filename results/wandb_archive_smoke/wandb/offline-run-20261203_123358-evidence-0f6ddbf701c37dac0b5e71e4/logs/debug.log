@@ -1,0 +1,22 @@
+2026-12-03 12:33:58,401 INFO    MainThread:25748 [wandb_setup.py:_flush():81] Current SDK version is 0.31.3
+2026-12-03 12:33:58,401 INFO    MainThread:25748 [wandb_setup.py:_flush():81] Configure stats pid to 25748
+2026-12-03 12:33:58,401 INFO    MainThread:25748 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-12-03 12:33:58,402 INFO    MainThread:25748 [wandb_init.py:setup_run_log_directory():744] Logging user logs to results\wandb_archive_smoke\wandb\offline-run-20261203_123358-evidence-0f6ddbf701c37dac0b5e71e4\logs\debug.log
+2026-12-03 12:33:58,402 INFO    MainThread:25748 [wandb_init.py:setup_run_log_directory():745] Logging internal logs to results\wandb_archive_smoke\wandb\offline-run-20261203_123358-evidence-0f6ddbf701c37dac0b5e71e4\logs\debug-internal.log
+2026-12-03 12:33:58,404 INFO    MainThread:25748 [wandb_init.py:init():788] calling init triggers
+2026-12-03 12:33:58,404 INFO    MainThread:25748 [wandb_init.py:init():793] wandb.init called with sweep_config: {}
+config: {'variant': 'E', 'seed': 0, 'protocol': 'controlled', 'pilot': False, 'backfilled': True, 'source_cohort': 'f7838934d2a5ae77c8e581a318829370f0a089a37424166246790bc0587f7778', 'original_experiment_config': {'version': 'forrester-controlled-v2.1', 'variant': 'E', 'policy': {'score_mode': 'excess_loss', 'normalize': True, 'scale_floor': 0.0, 'z_clip': None, 'epsilon': 1e-08, 'uniform_mix': 0.0, 't_start': 2.0, 't_end': 0.25, 'temperature_max': 100.0, 'ess_ratio': 0.5, 'small_task_ess_ratio': 0.75, 'adaptive_ess': False, 'bisection_max_iterations': 50, 'ess_tolerance': 1e-06}, 'protocol': 'controlled', 'iters': 2000, 'n_tasks': 200, 'n_per_task': 32, 'local_max_iters': 2000, 'local_patience': 100, 'grad_clip': 1.0, 'device': 'auto', 'log_every': 50, 'bo_budget': 0, 'bo_targets': 3, 'pilot': False, 'network': {}, 'lr': 0.001, 'weighting': 'lfbo', 'val_frac': 0.2, 'emb_weight': 0.1, 'follower': {'frac': 0.4, 'eta': 0.1, 'is_grad': True, 'kernel': 'diag'}, 'source_digest': 'f7838934d2a5ae77c8e581a318829370f0a089a37424166246790bc0587f7778'}, 'source_locations': [{'archive': 'D:\\24TNT1\\HK5\\ML\\results version 2.zip', 'entry': 'results/forrester_v2/466f636becb36d5f/seed0.json', 'sha256': '246af240401127b93e35e933e5659dbc5fd123b03cd815b618225359d56ee3e6'}], 'metric_type': 'meta-training classifier weighted BCE; NOT BO regret', '_wandb': {}}
+2026-12-03 12:33:58,404 INFO    MainThread:25748 [wandb_init.py:init():836] starting backend
+2026-12-03 12:34:00,502 INFO    MainThread:25748 [wandb_init.py:init():851] sending inform_init request
+2026-12-03 12:34:00,525 INFO    MainThread:25748 [wandb_init.py:init():856] backend started and connected
+2026-12-03 12:34:00,576 INFO    MainThread:25748 [wandb_init.py:init():926] updated telemetry
+2026-12-03 12:34:00,577 INFO    MainThread:25748 [wandb_init.py:init():944] communicating run to backend with 90.0 second timeout
+2026-12-03 12:34:00,639 INFO    MainThread:25748 [wandb_run.py:_console_start():2531] atexit reg
+2026-12-03 12:34:00,640 INFO    MainThread:25748 [wandb_run.py:_redirect():2381] redirect: wrap_raw
+2026-12-03 12:34:00,640 INFO    MainThread:25748 [wandb_run.py:_redirect():2450] Wrapping output streams.
+2026-12-03 12:34:00,640 INFO    MainThread:25748 [wandb_run.py:_redirect():2473] Redirects installed.
+2026-12-03 12:34:00,642 INFO    MainThread:25748 [wandb_init.py:init():1011] run started, returning control to user process
+2026-12-03 12:34:00,875 INFO    MainThread:25748 [wandb_run.py:_finish():2303] finishing run local-verification/retrospective-import-smoke/evidence-0f6ddbf701c37dac0b5e71e4
+2026-12-03 12:34:00,875 INFO    MainThread:25748 [wandb_run.py:_atexit_cleanup():2498] got exitcode: 0
+2026-12-03 12:34:00,876 INFO    MainThread:25748 [wandb_run.py:_restore():2480] restore
+2026-12-03 12:34:00,876 INFO    MainThread:25748 [wandb_run.py:_restore():2486] restore done

@@ -1,0 +1,81 @@
+{
+  "results": [
+    {
+      "variant": "A",
+      "successful": 1,
+      "failed": 0,
+      "incomplete": 0,
+      "failed_seeds": [],
+      "incomplete_seeds": [],
+      "average_loss_mean": 0.624663741975283,
+      "average_loss_se": null,
+      "cvar_0.8_mean": 0.7817109411458598,
+      "cvar_0.8_se": null,
+      "runtime_seconds_mean": 2.7810000000008586,
+      "runtime_seconds_se": null
+    },
+    {
+      "variant": "E",
+      "successful": 1,
+      "failed": 0,
+      "incomplete": 0,
+      "failed_seeds": [],
+      "incomplete_seeds": [],
+      "average_loss_mean": 0.5950684414016719,
+      "average_loss_se": null,
+      "cvar_0.8_mean": 0.7851572924240382,
+      "cvar_0.8_se": null,
+      "runtime_seconds_mean": 0.8289999999997235,
+      "runtime_seconds_se": null
+    },
+    {
+      "variant": "I",
+      "successful": 1,
+      "failed": 0,
+      "incomplete": 0,
+      "failed_seeds": [],
+      "incomplete_seeds": [],
+      "average_loss_mean": 0.5939499827217034,
+      "average_loss_se": null,
+      "cvar_0.8_mean": 0.785358021503728,
+      "cvar_0.8_se": null,
+      "runtime_seconds_mean": 0.21900000000096043,
+      "runtime_seconds_se": null
+    }
+  ],
+  "paired": [
+    {
+      "variant": "E",
+      "baseline": "A",
+      "metric": "average_loss",
+      "paired_n": 1,
+      "mean_difference": -0.02959530057361104,
+      "se_difference": null
+    },
+    {
+      "variant": "E",
+      "baseline": "A",
+      "metric": "cvar_0.8",
+      "paired_n": 1,
+      "mean_difference": 0.0034463512781783834,
+      "se_difference": null
+    },
+    {
+      "variant": "I",
+      "baseline": "A",
+      "metric": "average_loss",
+      "paired_n": 1,
+      "mean_difference": -0.030713759253579553,
+      "se_difference": null
+    },
+    {
+      "variant": "I",
+      "baseline": "A",
+      "metric": "cvar_0.8",
+      "paired_n": 1,
+      "mean_difference": 0.0036470803578682043,
+      "se_difference": null
+    }
+  ],
+  "metric": "held-out weighted BCE; NOT BO regret"
+}

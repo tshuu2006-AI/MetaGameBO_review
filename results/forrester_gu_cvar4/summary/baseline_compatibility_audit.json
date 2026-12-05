@@ -1,0 +1,10 @@
+{
+  "training_scheduled": false,
+  "status": "disabled",
+  "records": [],
+  "historical_headline": {
+    "val_avg": 0.651746,
+    "val_cvar": 0.917201,
+    "status": "descriptive only, supplied with brief"
+  }
+}

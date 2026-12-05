@@ -1,0 +1,19 @@
+2026-12-03 12:34:00,907 INFO    MainThread:25748 [wandb_init.py:setup_run_log_directory():744] Logging user logs to results\wandb_archive_smoke\wandb\offline-run-20261203_123400-archive-9c52101ff3b488259a5f4fc1\logs\debug.log
+2026-12-03 12:34:00,908 INFO    MainThread:25748 [wandb_init.py:setup_run_log_directory():745] Logging internal logs to results\wandb_archive_smoke\wandb\offline-run-20261203_123400-archive-9c52101ff3b488259a5f4fc1\logs\debug-internal.log
+2026-12-03 12:34:00,908 INFO    MainThread:25748 [wandb_init.py:init():788] calling init triggers
+2026-12-03 12:34:00,908 INFO    MainThread:25748 [wandb_init.py:init():793] wandb.init called with sweep_config: {}
+config: {'archive': 'results version 2.zip', 'sha256': '9c52101ff3b488259a5f4fc105c4f1bdceb1f7f7e44a3cbed965e965bb323ea6', '_wandb': {}}
+2026-12-03 12:34:00,908 INFO    MainThread:25748 [wandb_init.py:init():836] starting backend
+2026-12-03 12:34:00,908 INFO    MainThread:25748 [wandb_init.py:init():851] sending inform_init request
+2026-12-03 12:34:00,914 INFO    MainThread:25748 [wandb_init.py:init():856] backend started and connected
+2026-12-03 12:34:00,914 INFO    MainThread:25748 [wandb_init.py:init():926] updated telemetry
+2026-12-03 12:34:00,915 INFO    MainThread:25748 [wandb_init.py:init():944] communicating run to backend with 90.0 second timeout
+2026-12-03 12:34:00,962 INFO    MainThread:25748 [wandb_run.py:_console_start():2531] atexit reg
+2026-12-03 12:34:00,963 INFO    MainThread:25748 [wandb_run.py:_redirect():2381] redirect: wrap_raw
+2026-12-03 12:34:00,963 INFO    MainThread:25748 [wandb_run.py:_redirect():2450] Wrapping output streams.
+2026-12-03 12:34:00,963 INFO    MainThread:25748 [wandb_run.py:_redirect():2473] Redirects installed.
+2026-12-03 12:34:00,964 INFO    MainThread:25748 [wandb_init.py:init():1011] run started, returning control to user process
+2026-12-03 12:34:00,982 INFO    MainThread:25748 [wandb_run.py:_finish():2303] finishing run local-verification/retrospective-import-smoke/archive-9c52101ff3b488259a5f4fc1
+2026-12-03 12:34:00,983 INFO    MainThread:25748 [wandb_run.py:_atexit_cleanup():2498] got exitcode: 0
+2026-12-03 12:34:00,983 INFO    MainThread:25748 [wandb_run.py:_restore():2480] restore
+2026-12-03 12:34:00,983 INFO    MainThread:25748 [wandb_run.py:_restore():2486] restore done

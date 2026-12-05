@@ -1,0 +1,2 @@
+variant,successful,failed,incomplete,failed_seeds,incomplete_seeds,average_loss_mean,average_loss_se,cvar_0.8_mean,cvar_0.8_se,runtime_seconds_mean,runtime_seconds_se
+B,1,0,0,[],[],0.592786010541442,,0.785687568231291,,2.610000000000582,

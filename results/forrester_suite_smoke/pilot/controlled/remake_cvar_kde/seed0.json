@@ -1,0 +1,213 @@
+{
+  "status": "success",
+  "variant": "A",
+  "seed": 0,
+  "config": {
+    "schema": "forrester-10seeds-v1",
+    "variant": "A",
+    "protocol": "controlled",
+    "split_mode": "observation",
+    "cvar_definition": "fractional_tail",
+    "n_tasks": 3,
+    "n_per_task": 8,
+    "iters": 3,
+    "local_max_iters": 2,
+    "local_patience": 1,
+    "local_tol": 1e-06,
+    "lr": 0.001,
+    "gamma": 0.3333333333333333,
+    "weighting": "lfbo",
+    "val_frac": 0.2,
+    "emb_weight": 0.1,
+    "alpha": 0.8,
+    "net": {
+      "hidden": 4,
+      "num_layers": 2,
+      "num_features": 2,
+      "emb_noise": 0.1
+    },
+    "dtype": "torch.float64",
+    "grad_clip": 1.0,
+    "follower": {
+      "frac": 0.4,
+      "eta": 0.1,
+      "is_grad": true,
+      "kernel": "diag"
+    },
+    "leader": "cvar_kde",
+    "policy": null,
+    "log_every": 1,
+    "stage": "meta_training_only",
+    "pilot": true,
+    "sources": {
+      "models/malibo/training.py": "1ac47019aec9e654a0119c804e977a4eaf33be3d85de213d97469ae6fa09f8f0",
+      "models/malibo/runtime.py": "7f77426ef6dc984f0cf5f8add3e01f5dc0323a24e8283f78714ff91b72609e59",
+      "models/malibo/meta_net.py": "dfc5dcadbb6af0c4843798424417ad40f7d0641d66dbef25ec4924cb777ed822",
+      "models/metagamebo_remake/model.py": "84806d0e770409733433fb26d768c937f82a379fd36934825dde515248ebd7de",
+      "models/metagamebo_remake/task_weighting.py": "9bb08a1b027b1d290bde9772c1c41a5b13197917370917e58b2e9134c6910fcb",
+      "models/metagamebo_remake/game.py": "ed7f7e7b6379ac527c3afba79e690ec43d557be574ee40226a55af9cf55d5242",
+      "models/metagamebo_remake/kdpp.py": "c26138503f26c6811b9ec878484374ef549ab66d6842375c01b4a64cabb8a9fc",
+      "models/lfbo/weighting.py": "d6233da786848a2d81dbc33a4d164866480a98657a71bef0599a7c6383128674",
+      "models/metrics.py": "c8b72e0c16d80ca0cf871cb96d9aee844a4ed37d50746d8e6948f51a7f83673c",
+      "models/base.py": "e07a7a90df1346257b1337ec8c62e2f9f64879d4b8dfc46d093055cef9a9f9cb",
+      "benchmarks/forrester.py": "d8cd8fcd5d4e97064ddf3b3136f9a608e6a2db097d7da8abd3b750616a63cde3"
+    }
+  },
+  "completed_iterations": 3,
+  "episode": {
+    "data_sha256": "4bee1c363ecf376eb17b4f9a845fb241a0e3c7f1ff38602a224475bda43158df",
+    "split_sha256": "3ff4fe7c3986fffd0ec880bb61b9051dc9eba0c2225b8f0058856e515a139dde",
+    "initialization_sha256": "589b826996ee7783dd76213f6c569025c353c1068608b8f7d7cb6250113a56e3",
+    "original_observations": 24,
+    "reweighted_rows": 33,
+    "validation_rows": 5,
+    "validation_row_fraction": 0.15151515151515152,
+    "overlapping_observation_ids": 0
+  },
+  "training": {
+    "iteration": [
+      0,
+      1,
+      2
+    ],
+    "hard_frac": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "avg_task_loss": [
+      0.693815390607032,
+      0.6937675351970166,
+      0.6936858167405124
+    ],
+    "cvar_task_loss": [
+      0.7857133109036933,
+      0.7857138003720839,
+      0.7857702052748219
+    ],
+    "val_avg_task_loss": [
+      0.6406113807200594,
+      0.6403853437656328,
+      0.6403732109242742
+    ],
+    "val_cvar_task_loss": [
+      1.1969708963526906,
+      1.1982801628209727,
+      1.2001681717048511
+    ],
+    "final": {
+      "train_avg": 0.6936167031791247,
+      "train_cvar": 0.7858234501188144,
+      "mean_task_entropy": 0.0,
+      "device": "cpu",
+      "meta_training_time": 3.375,
+      "local_model_time": 0.0,
+      "protocol": "controlled",
+      "val_avg": 0.6403543577592079,
+      "val_cvar": 1.2018737182844563,
+      "val_task_losses": [
+        0.4722514789297043,
+        0.24693787606346307,
+        1.2018737182844563
+      ]
+    },
+    "task_entropy": [
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    "diagnostics": [
+      {
+        "iteration": 0,
+        "gradient_norm": 0.15200989694690298,
+        "ess": 1.0,
+        "normalized_ess": 0.3333333333333333,
+        "entropy": -0.0,
+        "normalized_entropy": -0.0,
+        "max_weight": 1.0,
+        "min_weight": 0.0,
+        "kl_uniform": 1.0986122886681098,
+        "scheduled_temperature": null,
+        "effective_temperature": null,
+        "fallback": null,
+        "raw_losses": [
+          0.47656618812593327,
+          0.24829705768155425,
+          1.1969708963526906
+        ],
+        "task_weights": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "local_model_time": 0.0,
+        "meta_training_time": 3.3440000000009604,
+        "validation_average": 0.6406113807200594,
+        "validation_cvar": 1.1969708963526906
+      },
+      {
+        "iteration": 1,
+        "gradient_norm": 0.6985037852754286,
+        "ess": 1.0,
+        "normalized_ess": 0.3333333333333333,
+        "entropy": -0.0,
+        "normalized_entropy": -0.0,
+        "max_weight": 1.0,
+        "min_weight": 0.0,
+        "kl_uniform": 1.0986122886681098,
+        "scheduled_temperature": null,
+        "effective_temperature": null,
+        "fallback": null,
+        "raw_losses": [
+          0.47504697218580133,
+          0.2478288962901244,
+          1.1982801628209727
+        ],
+        "task_weights": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "local_model_time": 0.0,
+        "meta_training_time": 3.3440000000009604,
+        "validation_average": 0.6403853437656328,
+        "validation_cvar": 1.1982801628209727
+      },
+      {
+        "iteration": 2,
+        "gradient_norm": 0.139795680970612,
+        "ess": 1.0,
+        "normalized_ess": 0.3333333333333333,
+        "entropy": -0.0,
+        "normalized_entropy": -0.0,
+        "max_weight": 1.0,
+        "min_weight": 0.0,
+        "kl_uniform": 1.0986122886681098,
+        "scheduled_temperature": null,
+        "effective_temperature": null,
+        "fallback": null,
+        "raw_losses": [
+          0.4735914699036299,
+          0.24735999116434174,
+          1.2001681717048511
+        ],
+        "task_weights": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "local_model_time": 0.0,
+        "meta_training_time": 3.360000000000582,
+        "validation_average": 0.6403732109242742,
+        "validation_cvar": 1.2001681717048511
+      }
+    ],
+    "events": []
+  },
+  "runtime_seconds": 3.375,
+  "provenance": {
+    "kind": "native",
+    "baseline_cache_primed": 0
+  },
+  "actual_device": "cpu"
+}

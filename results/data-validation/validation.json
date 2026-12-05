@@ -1,0 +1,172 @@
+{
+  "data_path": "D:\\24TNT1\\HK5\\ML\\Final\\dataset",
+  "hpobench": {
+    "configurations": 62208,
+    "dimensions": 9,
+    "targets": 4,
+    "raw_shape": [
+      4,
+      62208,
+      4,
+      100,
+      5
+    ],
+    "seed_shape": [
+      4,
+      4,
+      62208
+    ],
+    "raw_matches_cache": true
+  },
+  "nasbench201": {
+    "configurations": 15625,
+    "dimensions": 6,
+    "targets": 3,
+    "raw_shape": [
+      3,
+      15625,
+      3,
+      200,
+      7
+    ],
+    "seed_shape": [
+      3,
+      3,
+      15625
+    ],
+    "raw_matches_cache": true
+  },
+  "hpob": {
+    "4796": {
+      "dimensions": 3,
+      "source_tasks": 36,
+      "targets": 4
+    },
+    "5527": {
+      "dimensions": 8,
+      "source_tasks": 51,
+      "targets": 6
+    },
+    "5636": {
+      "dimensions": 6,
+      "source_tasks": 54,
+      "targets": 6
+    },
+    "5859": {
+      "dimensions": 6,
+      "source_tasks": 56,
+      "targets": 6
+    },
+    "5860": {
+      "dimensions": 2,
+      "source_tasks": 27,
+      "targets": 3
+    },
+    "5889": {
+      "dimensions": 6,
+      "source_tasks": 20,
+      "targets": 2
+    },
+    "5891": {
+      "dimensions": 8,
+      "source_tasks": 51,
+      "targets": 6
+    },
+    "5906": {
+      "dimensions": 16,
+      "source_tasks": 24,
+      "targets": 2
+    },
+    "5965": {
+      "dimensions": 10,
+      "source_tasks": 60,
+      "targets": 7
+    },
+    "5970": {
+      "dimensions": 2,
+      "source_tasks": 55,
+      "targets": 6
+    },
+    "5971": {
+      "dimensions": 16,
+      "source_tasks": 52,
+      "targets": 6
+    },
+    "6766": {
+      "dimensions": 2,
+      "source_tasks": 51,
+      "targets": 6
+    },
+    "6767": {
+      "dimensions": 18,
+      "source_tasks": 52,
+      "targets": 6
+    },
+    "6794": {
+      "dimensions": 10,
+      "source_tasks": 52,
+      "targets": 6
+    },
+    "7607": {
+      "dimensions": 9,
+      "source_tasks": 58,
+      "targets": 7
+    },
+    "7609": {
+      "dimensions": 9,
+      "source_tasks": 59,
+      "targets": 7
+    }
+  },
+  "hpob_target_count": 86,
+  "smoke": [
+    {
+      "dataset": "hpobench",
+      "method": "MALIBO",
+      "evaluations": 8,
+      "final_regret": 6.0826105232989996e-05
+    },
+    {
+      "dataset": "hpobench",
+      "method": "PFN",
+      "evaluations": 8,
+      "final_regret": 0.00023572885203041109
+    },
+    {
+      "dataset": "nasbench201",
+      "method": "MALIBO",
+      "evaluations": 8,
+      "final_regret": 0.0315660566155807
+    },
+    {
+      "dataset": "nasbench201",
+      "method": "PFN",
+      "evaluations": 8,
+      "final_regret": 0.02777338661101046
+    },
+    {
+      "dataset": "hpob_discrete",
+      "method": "MALIBO",
+      "evaluations": 8,
+      "final_regret": 0.0
+    },
+    {
+      "dataset": "hpob_discrete",
+      "method": "PFN",
+      "evaluations": 8,
+      "final_regret": 0.007184140873977136
+    },
+    {
+      "dataset": "hpob",
+      "method": "MALIBO",
+      "evaluations": 8,
+      "final_regret": 0.0
+    },
+    {
+      "dataset": "hpob",
+      "method": "PFN",
+      "evaluations": 8,
+      "final_regret": 0.0
+    }
+  ]
+}

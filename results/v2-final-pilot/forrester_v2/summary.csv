@@ -1,0 +1,4 @@
+variant,successful,failed,incomplete,failed_seeds,incomplete_seeds,average_loss_mean,average_loss_se,cvar_0.8_mean,cvar_0.8_se,runtime_seconds_mean,runtime_seconds_se,bo_successful_targets,bo_final_regret_mean,bo_final_regret_se,bo_trajectory_mean_mean,bo_trajectory_mean_se,bo_warm_start_mean,bo_warm_start_se,bo_final_regret_cvar
+A,1,0,0,[],[],0.624663741975283,,0.7817109411458598,,2.5159999999996217,,0,,,,,,,
+E,1,0,0,[],[],0.5950684414016719,,0.7851572924240382,,0.14099999999962165,,0,,,,,,,
+I,1,0,0,[],[],0.5939499827217034,,0.785358021503728,,0.13999999999941792,,0,,,,,,,

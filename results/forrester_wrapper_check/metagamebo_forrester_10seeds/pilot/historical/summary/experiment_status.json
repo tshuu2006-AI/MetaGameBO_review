@@ -1,0 +1,40 @@
+{
+  "expected_seeds": [
+    0
+  ],
+  "protocol": "historical",
+  "status": {
+    "A": {
+      "successful": [
+        0
+      ],
+      "failed": [],
+      "incomplete": [],
+      "invalid": []
+    },
+    "E": {
+      "successful": [
+        0
+      ],
+      "failed": [],
+      "incomplete": [],
+      "invalid": []
+    },
+    "I20": {
+      "successful": [
+        0
+      ],
+      "failed": [],
+      "incomplete": [],
+      "invalid": []
+    },
+    "I21": {
+      "successful": [
+        0
+      ],
+      "failed": [],
+      "incomplete": [],
+      "invalid": []
+    }
+  }
+}

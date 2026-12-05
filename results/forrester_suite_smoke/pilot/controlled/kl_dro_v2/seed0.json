@@ -1,0 +1,294 @@
+{
+  "status": "success",
+  "variant": "I20",
+  "seed": 0,
+  "config": {
+    "schema": "forrester-10seeds-v1",
+    "variant": "I20",
+    "protocol": "controlled",
+    "split_mode": "observation",
+    "cvar_definition": "fractional_tail",
+    "n_tasks": 3,
+    "n_per_task": 8,
+    "iters": 3,
+    "local_max_iters": 2,
+    "local_patience": 1,
+    "local_tol": 1e-06,
+    "lr": 0.001,
+    "gamma": 0.3333333333333333,
+    "weighting": "lfbo",
+    "val_frac": 0.2,
+    "emb_weight": 0.1,
+    "alpha": 0.8,
+    "net": {
+      "hidden": 4,
+      "num_layers": 2,
+      "num_features": 2,
+      "emb_noise": 0.1
+    },
+    "dtype": "torch.float64",
+    "grad_clip": 1.0,
+    "follower": {
+      "frac": 0.4,
+      "eta": 0.1,
+      "is_grad": true,
+      "kernel": "diag"
+    },
+    "leader": "kl_dro_v2",
+    "policy": {
+      "score_mode": "excess_loss",
+      "normalize": true,
+      "scale_floor": 0.05,
+      "z_clip": 3.0,
+      "epsilon": 1e-08,
+      "uniform_mix": 0.2,
+      "t_start": 2.0,
+      "t_end": 0.75,
+      "temperature_max": 100.0,
+      "ess_ratio": 0.5,
+      "small_task_ess_ratio": 0.75,
+      "adaptive_ess": true,
+      "bisection_max_iterations": 50,
+      "ess_tolerance": 1e-06
+    },
+    "log_every": 1,
+    "stage": "meta_training_only",
+    "pilot": true,
+    "sources": {
+      "models/malibo/training.py": "1ac47019aec9e654a0119c804e977a4eaf33be3d85de213d97469ae6fa09f8f0",
+      "models/malibo/runtime.py": "7f77426ef6dc984f0cf5f8add3e01f5dc0323a24e8283f78714ff91b72609e59",
+      "models/malibo/meta_net.py": "dfc5dcadbb6af0c4843798424417ad40f7d0641d66dbef25ec4924cb777ed822",
+      "models/metagamebo_remake/model.py": "84806d0e770409733433fb26d768c937f82a379fd36934825dde515248ebd7de",
+      "models/metagamebo_remake/task_weighting.py": "9bb08a1b027b1d290bde9772c1c41a5b13197917370917e58b2e9134c6910fcb",
+      "models/metagamebo_remake/game.py": "ed7f7e7b6379ac527c3afba79e690ec43d557be574ee40226a55af9cf55d5242",
+      "models/metagamebo_remake/kdpp.py": "c26138503f26c6811b9ec878484374ef549ab66d6842375c01b4a64cabb8a9fc",
+      "models/lfbo/weighting.py": "d6233da786848a2d81dbc33a4d164866480a98657a71bef0599a7c6383128674",
+      "models/metrics.py": "c8b72e0c16d80ca0cf871cb96d9aee844a4ed37d50746d8e6948f51a7f83673c",
+      "models/base.py": "e07a7a90df1346257b1337ec8c62e2f9f64879d4b8dfc46d093055cef9a9f9cb",
+      "benchmarks/forrester.py": "d8cd8fcd5d4e97064ddf3b3136f9a608e6a2db097d7da8abd3b750616a63cde3"
+    }
+  },
+  "completed_iterations": 3,
+  "episode": {
+    "data_sha256": "4bee1c363ecf376eb17b4f9a845fb241a0e3c7f1ff38602a224475bda43158df",
+    "split_sha256": "3ff4fe7c3986fffd0ec880bb61b9051dc9eba0c2225b8f0058856e515a139dde",
+    "initialization_sha256": "589b826996ee7783dd76213f6c569025c353c1068608b8f7d7cb6250113a56e3",
+    "original_observations": 24,
+    "reweighted_rows": 33,
+    "validation_rows": 5,
+    "validation_row_fraction": 0.15151515151515152,
+    "overlapping_observation_ids": 0
+  },
+  "training": {
+    "iteration": [
+      0,
+      1,
+      2
+    ],
+    "hard_frac": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "avg_task_loss": [
+      0.693815390607032,
+      0.6938526653916912,
+      0.693920958991621
+    ],
+    "cvar_task_loss": [
+      0.7857133109036933,
+      0.7854896971535095,
+      0.785348421385963
+    ],
+    "val_avg_task_loss": [
+      0.6406113807200594,
+      0.640489937490962,
+      0.6403707532242205
+    ],
+    "val_cvar_task_loss": [
+      1.1969708963526906,
+      1.195267925459474,
+      1.1935037993824031
+    ],
+    "final": {
+      "train_avg": 0.694015993894379,
+      "train_cvar": 0.7852268769610211,
+      "mean_task_entropy": 1.0617963830689205,
+      "device": "cpu",
+      "meta_training_time": 0.09400000000096043,
+      "local_model_time": 0.0470000000022992,
+      "protocol": "controlled",
+      "local_losses": [
+        0.3833615324720414,
+        0.12273653662564307,
+        1.1286776372072689
+      ],
+      "local_fit_steps": [
+        2,
+        2,
+        2
+      ],
+      "local_converged": [
+        false,
+        false,
+        false
+      ],
+      "val_avg": 0.6402449525213352,
+      "val_cvar": 1.19155804404634,
+      "val_task_losses": [
+        0.4791988848752573,
+        0.2499779286424081,
+        1.19155804404634
+      ]
+    },
+    "task_entropy": [
+      1.0809596527973389,
+      1.0724560015793212,
+      1.0319734948301016
+    ],
+    "diagnostics": [
+      {
+        "iteration": 0,
+        "gradient_norm": 0.07325693688813266,
+        "ess": 2.896575525369385,
+        "normalized_ess": 0.9655251751231283,
+        "entropy": 1.0809596527973389,
+        "normalized_entropy": 0.9839318783770643,
+        "max_weight": 0.41638036539906875,
+        "min_weight": 0.26391079605817014,
+        "kl_uniform": 0.017652635870770927,
+        "scheduled_temperature": 2.0,
+        "effective_temperature": 2.0,
+        "fallback": null,
+        "raw_losses": [
+          0.47656618812593327,
+          0.24829705768155425,
+          1.1969708963526906
+        ],
+        "task_weights": [
+          0.31970883854276105,
+          0.41638036539906875,
+          0.26391079605817014
+        ],
+        "local_model_time": 0.0470000000022992,
+        "meta_training_time": 0.07800000000133878,
+        "validation_average": 0.6406113807200594,
+        "validation_cvar": 1.1969708963526906,
+        "ess_target": 2.25,
+        "search_iterations": 0,
+        "local_losses": [
+          0.3833615324720414,
+          0.12273653662564307,
+          1.1286776372072689
+        ],
+        "excess_losses": [
+          0.09320465565389185,
+          0.12556052105591117,
+          0.06829325914542173
+        ],
+        "scores": [
+          -0.04962979262366107,
+          0.5974875154167253,
+          -0.5478577227930637
+        ]
+      },
+      {
+        "iteration": 1,
+        "gradient_norm": 0.19049631518244492,
+        "ess": 2.849468600306886,
+        "normalized_ess": 0.949822866768962,
+        "entropy": 1.0724560015793212,
+        "normalized_entropy": 0.9761915214688716,
+        "max_weight": 0.43391335768860356,
+        "min_weight": 0.24815218280839973,
+        "kl_uniform": 0.026156287088788588,
+        "scheduled_temperature": 1.6875,
+        "effective_temperature": 1.6875,
+        "fallback": null,
+        "raw_losses": [
+          0.47740267216442883,
+          0.24879921484898285,
+          1.195267925459474
+        ],
+        "task_weights": [
+          0.3179344595029967,
+          0.43391335768860356,
+          0.24815218280839973
+        ],
+        "local_model_time": 0.0470000000022992,
+        "meta_training_time": 0.09400000000096043,
+        "validation_average": 0.640489937490962,
+        "validation_cvar": 1.195267925459474,
+        "ess_target": 2.25,
+        "search_iterations": 0,
+        "local_losses": [
+          0.3833615324720414,
+          0.12273653662564307,
+          1.1286776372072689
+        ],
+        "excess_losses": [
+          0.09404113969238742,
+          0.12606267822333977,
+          0.06659028825220514
+        ],
+        "scores": [
+          -0.030471247271800506,
+          0.6099595233472466,
+          -0.5794882760754461
+        ]
+      },
+      {
+        "iteration": 2,
+        "gradient_norm": 0.2387415625054204,
+        "ess": 2.643507320143094,
+        "normalized_ess": 0.8811691067143647,
+        "entropy": 1.0319734948301016,
+        "normalized_entropy": 0.9393427558335462,
+        "max_weight": 0.49608647775593706,
+        "min_weight": 0.20087299217162957,
+        "kl_uniform": 0.06663879383800819,
+        "scheduled_temperature": 1.0625,
+        "effective_temperature": 1.0625,
+        "fallback": null,
+        "raw_losses": [
+          0.47825837628244233,
+          0.2493500840078163,
+          1.1935037993824031
+        ],
+        "task_weights": [
+          0.3030405300724334,
+          0.49608647775593706,
+          0.20087299217162957
+        ],
+        "local_model_time": 0.0470000000022992,
+        "meta_training_time": 0.09400000000096043,
+        "validation_average": 0.6403707532242205,
+        "validation_cvar": 1.1935037993824031,
+        "ess_target": 2.25,
+        "search_iterations": 0,
+        "local_losses": [
+          0.3833615324720414,
+          0.12273653662564307,
+          1.1286776372072689
+        ],
+        "excess_losses": [
+          0.09489684381040092,
+          0.12661354738217323,
+          0.06482616217513426
+        ],
+        "scores": [
+          -0.010973479576704415,
+          0.6233605918587417,
+          -0.6123871122820376
+        ]
+      }
+    ],
+    "events": []
+  },
+  "runtime_seconds": 0.09400000000096043,
+  "provenance": {
+    "kind": "native",
+    "baseline_cache_primed": 0
+  },
+  "actual_device": "cpu"
+}
