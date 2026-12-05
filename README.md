@@ -1,8 +1,63 @@
 # MetaGameBO_review
 
-Reproduction of *MetaGameBO* (hierarchical game-theoretic meta-learning for BO):
-the authors' code and a re-implementation, compared with the paper's baselines on
-Forrester (Table 1) and HPOBench / NAS-Bench-201 / HPO-B (Figure 3).
+Phân tích phản biện bài báo *MetaGameBO: Hierarchical Game-Theoretic Driven Robust Meta-Learning for Bayesian Optimization* (AAAI-26). Repo gồm:
+- tái lập MetaGameBO bằng mã của tác giả và một bản cài đặt lại (remake), so sánh với các baseline của bài trên Forrester (Bảng 1) và HPOBench / NAS-Bench-201 / HPO-B (Hình 3);
+- ba điểm mạnh của phương pháp, có chứng minh và kiểm chứng trên nhiều seed (thư mục `positive/`);
+- hai điểm yếu kèm thí nghiệm minh họa và hướng cải tiến: k-DPP có tính khoảng cách, và GU-CVaR.
+
+[Bài báo](paper.pdf) · [W&B project](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026)
+
+## Cài đặt
+
+Đã thử trên Linux với Python 3.10. Mã của tác giả dùng `blackboxopt` 5.0.4, bản này cần Python < 3.12.
+
+```bash
+git clone https://github.com/tshuu2006-AI/MetaGameBO_review.git
+cd MetaGameBO_review
+python3.10 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Mã của tác giả, PFNs4BO và dữ liệu benchmark không nằm trong repo. `kaggle_run.py --setup-only` tải chúng về và bỏ qua phần đã có:
+
+```bash
+# mã của tác giả và PFNs4BO (Forrester không cần tải dữ liệu)
+python kaggle_run.py --setup-only --benchmarks forrester
+# thêm dữ liệu AutoML (khoảng 4,3 GB) vào benchmarks/data/
+python kaggle_run.py --setup-only --benchmarks hpobench nasbench201 hpob
+```
+
+## Chạy thử
+
+Hai lệnh sau chạy trên CPU trong vài phút và không cần tải dữ liệu:
+
+```bash
+python -m unittest discover -s tests -t .
+python -m experiments.analyze_forrester --seeds 1 --methods MALIBO "MetaGameBO (remake)"
+```
+
+Lệnh thứ hai meta-train MALIBO và MetaGameBO trên 200 task Forrester, rồi ghi bảng vào `results/forrester_benchmark.md` và hình vào `results/forrester_plot.png`.
+
+## Chạy thí nghiệm
+
+| Thí nghiệm | Lệnh |
+|---|---|
+| Bảng 1, Forrester (7 phương pháp) | `python -m experiments.analyze_forrester` |
+| Hình 3, HPOBench / NAS-Bench-201 / HPO-B | `python -m experiments.analyze_hpobench`, `analyze_nasbench201`, `analyze_hpob` |
+| Mã của tác giả, bật/tắt từng flag | `python -m experiments.author_forrester_ablation` |
+| Ba điểm mạnh | mở `positive/strengths.ipynb` rồi chạy toàn bộ (khoảng 4 phút trên CPU) |
+| Điểm yếu 1, k-DPP | `python -m experiments.kdpp_report` dựng lại bảng từ CSV; chạy lại từ đầu: xem *Chi tiết › Đối chứng k-DPP* |
+| Điểm yếu 2, GU-CVaR | `python -m experiments.forrester_gradient_utility_cvar --seeds 10 --alpha 0.7 --kappa 0.5 --no-baseline` |
+
+Kết quả nằm trong `results/`. Mỗi job được lưu ngay khi xong; chạy lại cùng lệnh sẽ tiếp tục phần còn dở. Đặt `WANDB_MODE=disabled` nếu không muốn log lên W&B.
+
+Trên Kaggle (bật Internet), `kaggle_run.py` cài đặt, tải dữ liệu rồi chạy các benchmark trong giới hạn thời gian:
+
+```
+!git clone https://github.com/tshuu2006-AI/MetaGameBO_review.git /tmp/repo
+!cd /tmp/repo && python kaggle_run.py --benchmarks nasbench201 hpob --hours 11
+```
 
 ## Điểm mạnh và điểm yếu của MetaGameBO
 
@@ -33,11 +88,14 @@ Run trên W&B (tag `strengths`): [tổng hợp](https://forge.coreweave.com/wand
 
 | | Điểm yếu | Bằng chứng | Hướng phát triển |
 |---|---|---|---|
-| 1 | k-DPP với kernel đường chéo không đưa khoảng cách giữa các điểm vào xác suất chọn, nên không thúc đẩy chọn mẫu đa dạng | Mục [Đối chứng k-DPP](#metagamebo--đối-chứng-k-dpp) bên dưới: khi hai điểm cách nhau 0,01, kernel đường chéo vẫn chọn cặp đó với xác suất 33,18 %, kernel RBF chỉ 0,63 %. Trên Forrester, kernel RBF giảm CVaR₀.₈ (cùng trọng số EI) từ 12,35064 xuống 10,47049 | Thay kernel đường chéo bằng kernel RBF, tức bổ sung độ tương đồng theo khoảng cách |
-| 2 | Task-level leader chọn task chỉ theo raw loss (CVaR–KDE), không xét hướng gradient: task có loss cao vẫn có thể kéo cập nhật ngược hướng giảm loss trung bình hoặc rủi ro đuôi | Trên Forrester (2 seed), tương quan Spearman giữa raw loss lúc huấn luyện và loss held-out là −0,313 và −0,215; tập task được chọn không trùng task nào trong 40 task có loss held-out lớn nhất ([`docs/GRADIENT_UTILITY_CVAR.md`](docs/GRADIENT_UTILITY_CVAR.md), mục 5) | GU-CVaR: điểm ưu tiên S_i = L_i(1 + κA_i), với A_i là độ tương thích gradient của task với gradient trung bình và gradient đuôi (mục [GU-CVaR](#cải-tiến-task-level-leader-từ-cvar-sang-gu-cvar) bên dưới). Chưa có so sánh theo cặp với CVaR–KDE |
+| 1 | k-DPP với kernel đường chéo không đưa khoảng cách giữa các điểm vào xác suất chọn, nên không thúc đẩy chọn mẫu đa dạng | Phần *Chi tiết › Đối chứng k-DPP* bên dưới: khi hai điểm cách nhau 0,01, kernel đường chéo vẫn chọn cặp đó với xác suất 33,18 %, kernel RBF chỉ 0,63 %. Trên Forrester, kernel RBF giảm CVaR₀.₈ (cùng trọng số EI) từ 12,35064 xuống 10,47049 | Thay kernel đường chéo bằng kernel RBF, tức bổ sung độ tương đồng theo khoảng cách |
+| 2 | Task-level leader chọn task chỉ theo raw loss (CVaR–KDE), không xét hướng gradient: task có loss cao vẫn có thể kéo cập nhật ngược hướng giảm loss trung bình hoặc rủi ro đuôi | Trên Forrester (2 seed), tương quan Spearman giữa raw loss lúc huấn luyện và loss held-out là −0,313 và −0,215; tập task được chọn không trùng task nào trong 40 task có loss held-out lớn nhất ([`docs/GRADIENT_UTILITY_CVAR.md`](docs/GRADIENT_UTILITY_CVAR.md), mục 5) | GU-CVaR: điểm ưu tiên S_i = L_i(1 + κA_i), với A_i là độ tương thích gradient của task với gradient trung bình và gradient đuôi (phần *Chi tiết › GU-CVaR* bên dưới). Chưa có so sánh theo cặp với CVaR–KDE |
 | 3 | Khả năng tái lập (không đưa lên poster): appendix chứa siêu tham số không có, hồ sơ thí nghiệm gốc đã mất, và hai script công bố không chạy được nguyên trạng | [`docs/DEVIATION_ANALYSIS.md`](docs/DEVIATION_ANALYSIS.md), mục 6 | Các khuyến nghị ở mục 7 của `docs/DEVIATION_ANALYSIS.md` |
 
-## Project layout
+## Chi tiết
+
+<details>
+<summary><b>Cấu trúc thư mục</b></summary>
 
 ```
 models/                     one sub-package per optimizer, with its own components
@@ -71,15 +129,10 @@ metagamebo.ipynb, kaggle_run.py, kaggle_forrester_gu_cvar.ipynb   notebook / Kag
 `models.build(name, bounds, seed)` creates any method by its display name
 (`models.METHODS`). MetaBO is not included.
 
-## Running
+</details>
 
-```
-python -m experiments.analyze_forrester        # Table 1   -> results/forrester_*
-python -m experiments.analyze_hpobench         # Figure 3  -> results/hpobench_*
-python -m experiments.analyze_nasbench201      #           -> results/nasbench201_*
-python -m experiments.analyze_hpob             #           -> results/hpob_*
-python -m experiments.author_forrester_ablation   # authors' code, flag by flag -> results/forrester_author_ablation.md
-```
+<details>
+<summary><b>Tùy chọn khi chạy, checkpoint, metric và dữ liệu</b></summary>
 
 Every job is cached in `results/raw/<dataset>/`; an interrupted run resumes, and
 `--report-only` rebuilds the table and figure. Useful options: `--seeds`,
@@ -99,13 +152,7 @@ instead of the surrogate, as the MALIBO / MetaGameBO code does; results go to
 
 `docs/DEVIATION_ANALYSIS.md` compares the paper's evaluation with this reproduction.
 
-Tests (no data download needed):
-
-```
-python -m unittest discover -s tests -t .
-```
-
-## Metrics
+#### Metrics
 
 **Forrester (Table 1)** reports a classifier loss, as the authors confirmed: per
 meta task `task_loss = sum_i w_i BCE(p_i, z_i) / n` on a random 20% of the pooled
@@ -119,7 +166,7 @@ Setting: 200 tasks x 32 points, 100 epochs, batch 10 (author `run_forrester.py`)
 **AutoML benchmarks (Figure 3)** report normalised simple regret over 500 steps
 (mean ± s.e. over target tasks x seeds), plus CVaR0.8 of the final regret.
 
-## Data
+#### Data
 
 `benchmarks/data/` (≈ 4.3 GB):
 - `fcnet/`, `nasbench201/`: Syne Tune blackbox repository
@@ -128,17 +175,20 @@ Setting: 200 tasks x 32 points, 100 epochs, batch 10 (author `run_forrester.py`)
 - `hpob-data/`, `saved-surrogates/`: github.com/sebastianpinedaar/hpo-data
   (HPO-B v3); `hpob_cache/` is built by `benchmarks.hpob.prepare()`.
 
-## MetaGameBO · Đối chứng k-DPP
+</details>
+
+<details>
+<summary><b>Đối chứng k-DPP (điểm yếu 1)</b></summary>
 
 Kho mã của nhóm tái lập kết quả MetaGameBO trên Forrester và các bộ benchmark AutoML. Nhánh này kiểm tra liệu **đưa khoảng cách giữa các điểm vào kernel k-DPP có giúp chọn mẫu đa dạng hơn và cải thiện MetaGameBO trên Forrester** hay không. [Bài báo](paper.pdf) · [Phân tích tái lập của nhóm](docs/DEVIATION_ANALYSIS.md)
 
-### Hạn chế và hướng phát triển
+#### Hạn chế và hướng phát triển
 
 Với kernel đường chéo, xác suất chọn một tập chỉ phụ thuộc vào trọng số của các điểm trong tập. Nếu giữ nguyên trọng số, đưa hai điểm lại gần nhau vẫn cho cùng xác suất đồng chọn. Kernel RBF bổ sung độ tương đồng theo khoảng cách. Với một cặp điểm, độ tương đồng càng cao thì định thức của cặp càng nhỏ.
 
-### Kết quả
+#### Kết quả
 
-#### 1. Xác suất chọn cặp A–B
+##### 1. Xác suất chọn cặp A–B
 
 Giữ A và C cố định, dịch B về phía A. Mỗi kernel lấy 10.000 mẫu ở mỗi khoảng cách. Xác suất lý thuyết của kernel đường chéo luôn là 33,333%.
 
@@ -152,7 +202,7 @@ Giữ A và C cố định, dịch B về phía A. Mỗi kernel lấy 10.000 m�
 
 [Mã lấy mẫu](experiments/kdpp_kernel_comparison.py) · [CSV số lần chọn cặp](results/kdpp/pair_selection.csv) · [Run lấy mẫu](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-0d270de783f857bf32ee?nw=9cgrrwlwmmw)
 
-#### 2. Độ phủ trên dữ liệu có cụm
+##### 2. Độ phủ trên dữ liệu có cụm
 
 Mỗi mẫu gồm 4 điểm chọn từ 4 cụm, mỗi cụm có 8 điểm. Một cặp được tính là gần khi khoảng cách không quá 0,02. Bảng lấy trung bình trên 10 seed, với 1.000 mẫu cho mỗi điều kiện.
 
@@ -164,7 +214,7 @@ Mỗi mẫu gồm 4 điểm chọn từ 4 cụm, mỗi cụm có 8 điểm. Mộ
 
 [Cấu hình lấy mẫu](configs/kdpp_phase2.yaml) · [CSV theo seed](results/kdpp/cluster_diversity.csv) · [Run lấy mẫu](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-0d270de783f857bf32ee?nw=9cgrrwlwmmw)
 
-#### 3. MetaGameBO trên Forrester
+##### 3. MetaGameBO trên Forrester
 
 Nhóm thay kernel trong bước tính xác suất biên của mã tác giả. Mỗi cặp chạy dùng chung dữ liệu, khởi tạo và tập validation. Nhóm chọn λ = 1 trên seed 0–9, rồi kiểm chứng trên 10 cặp seed mới, từ 50 đến 59.
 
@@ -180,7 +230,7 @@ RBF giảm CVaR theo cả hai cách tính trong thiết lập đã thử. Khoả
 
 Bản chạy lại tải dữ liệu từ Hugging Face và tái lập đúng các chỉ số, dự đoán và log của trainer ở cả 20 lượt huấn luyện. Run tổng hợp chứa bảng đối chiếu và đường dẫn đến từng lượt chạy. [Tổng hợp lần chạy lại trên W&B](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/kdpp-20f1fb40d20da5ce50dc)
 
-### Kiểm tra số liệu
+#### Kiểm tra số liệu
 
 Từ thư mục repo trên Ubuntu với Python 3.11, chạy các lệnh sau để dựng lại ba bảng đầy đủ từ CSV, gồm khoảng tin cậy và kết quả chọn λ.
 
@@ -242,9 +292,12 @@ python -m experiments.kdpp_report --evidence runs/kdpp/replay-evidence
 
 </details>
 
-## Cải tiến Task-Level Leader từ CVaR sang GU-CVaR
+</details>
 
-### Động lực và phương pháp
+<details>
+<summary><b>GU-CVaR và Noise-Aware CVaR (điểm yếu 2)</b></summary>
+
+#### Động lực và phương pháp
 
 Trong bài báo MetaGameBO, Task-Level Leader tính loss của từng task, ước lượng ngưỡng phân vị bằng Gaussian KDE và chọn các task có loss cao hơn hoặc bằng ngưỡng. Loss cao thể hiện độ khó tại thời điểm đánh giá, nhưng chưa cho biết gradient của task có hỗ trợ giảm loss trung bình và rủi ro đuôi hay không. Nhóm đề xuất **Dual-Metric Gradient-Utility-Aware CVaR (GU-CVaR)** để đưa mức độ tương thích gradient vào điểm ưu tiên task.
 
@@ -277,7 +330,7 @@ Implementation dùng gradient analytical theo trọng số và bias của lớp 
 
 [Mã Leader GU-CVaR](models/metagamebo_remake/gradient_utility.py) · [Kiểm thử](tests/test_gradient_utility_cvar.py) · [Phân tích toán học và giới hạn](docs/GRADIENT_UTILITY_CVAR.md)
 
-### Kết quả Forrester — `forrester_gu_cvar4`
+#### Kết quả Forrester — `forrester_gu_cvar4`
 
 Kết quả dưới đây được tổng hợp lại từ 10 file JSON theo seed của run `forrester_gu_cvar4`; bảng tóm tắt nằm trong `results/forrester_gu_cvar4/summary/`. **Run này dùng $\alpha=0{,}7$ cho cả training và evaluation**, với $\kappa=0{,}5$, raw task loss, alignment interval 10 và warm-up 50. Mỗi seed dùng 200 source task × 32 observation, 2.000 bước Adam, learning rate 0,001, log mỗi 50 bước, CPU và BO budget 0.
 
@@ -298,7 +351,7 @@ Giao thức đánh giá hiện tại chia theo dòng sau khi LFBO nhân bản m�
 
 [Biểu đồ gradient alignment và task selection](results/forrester_gu_cvar4/plots/forrester_gu_cvar_gradient_alignment.png)
 
-### Chạy lại GU-CVaR trên Forrester
+#### Chạy lại GU-CVaR trên Forrester
 
 Import [notebook Kaggle](kaggle_forrester_gu_cvar.ipynb) và thêm repository này (hoặc một ZIP chứa `benchmarks/`, `models/`, `experiments/`) vào Kaggle Input, đặt `SEEDS = 10` và `ALPHA = 0.7` để dùng cấu hình của bộ kết quả trên. Runner chuyên biệt chỉ lên lịch GU-CVaR trên Forrester, lưu từng seed và hỗ trợ tiếp tục khi metadata khớp.
 
@@ -313,10 +366,8 @@ python -m experiments.forrester_gradient_utility_cvar \
 
 Các lựa chọn siêu tham số và 10 seed này thuộc đánh giá thăm dò. Để định lượng mức cải thiện, cần baseline CVaR–KDE có cùng alpha, dữ liệu, split, khởi tạo, ngân sách huấn luyện và định nghĩa metric.
 
-### Biến thể Noise-Aware CVaR
+#### Biến thể Noise-Aware CVaR
 
 Một hướng khác cho leader dùng EMA của loss từng task (N1, Stable CVaR) hoặc EMA trừ một phạt độ biến động (N2, Noise-Aware CVaR) thay cho raw loss, follower giữ nguyên. Kết quả hiện có là 2 seed, chưa có baseline ghép cặp, nên chỉ mang tính thăm dò. [Mã](models/metagamebo_remake/game.py) (`NoiseAwareCVaRTasks`) · [Runner](experiments/forrester_noise_aware_cvar.py) · [Kiểm thử](tests/test_noise_aware_cvar.py) · [Công thức, kết quả và giới hạn](docs/NOISE_AWARE_CVAR.md) · [Tóm tắt kết quả](results/forrester_noise_aware_cvar/summary)
 
-## Thực nghiệm chung của nhóm
-
-Các thực nghiệm Forrester, HPOBench, NAS-Bench-201 và HPO-B có thể chạy qua [notebook](metagamebo.ipynb) hoặc [script Kaggle](kaggle_run.py). Với Forrester, nhóm đánh giá classifier loss và CVaR trên task loss. Với các benchmark AutoML, nhóm đánh giá normalized regret. [Hướng dẫn trên nhánh Kaggle](https://github.com/tshuu2006-AI/MetaGameBO_review/tree/kaggle#running)
+</details>
