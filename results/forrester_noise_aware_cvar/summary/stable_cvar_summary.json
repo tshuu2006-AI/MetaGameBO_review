@@ -1,0 +1,27 @@
+{
+  "schema": "forrester-noise-aware-cvar-v1",
+  "mode": "ema",
+  "config_id": "39bec521fbaf7662",
+  "completed_seeds": [
+    0,
+    1
+  ],
+  "missing_seeds": [],
+  "held_out_average_loss": {
+    "mean": 0.6395666287467978,
+    "standard_error": 0.026833838851743782
+  },
+  "held_out_cvar_0.8": {
+    "mean": 0.9775299252880755,
+    "standard_error": 0.03811296596590929
+  },
+  "runtime_seconds": {
+    "mean": 195.84349999999722,
+    "standard_error": 0.12449999999989812
+  },
+  "baseline_audit": {
+    "status": "disabled",
+    "paired_comparison": false
+  },
+  "paired_comparison": null
+}

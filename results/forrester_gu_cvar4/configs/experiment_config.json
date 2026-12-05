@@ -1,0 +1,82 @@
+{
+  "config": {
+    "schema": "forrester-gu-cvar-v1",
+    "method": "gu_cvar",
+    "protocol": {
+      "dataset": "Forrester",
+      "n_tasks": 200,
+      "observations_per_task": 32,
+      "bo_budget": 0,
+      "optimizer": "Adam",
+      "gradient_clip": null,
+      "log_every": 50,
+      "device": "cpu",
+      "split": "pooled LFBO rows",
+      "evaluation_cvar": "historical top floor via models.base.cvar",
+      "follower": {
+        "kernel": "diag",
+        "frac": 0.4,
+        "eta": 0.1,
+        "is_grad": true
+      },
+      "training": {
+        "iters": 2000,
+        "lr": 0.001,
+        "gamma": 0.3333333333333333,
+        "weighting": "lfbo",
+        "emb_weight": 0.1,
+        "alpha": 0.7,
+        "val_frac": 0.2,
+        "max_per_task": null,
+        "net": {}
+      },
+      "sources": {
+        "benchmarks/forrester.py": "0a7b702fcf451863e90eb83cfad8dc6e50255c56bcca285afd6ce2bc441aa7d3",
+        "models/base.py": "4e01a3a0e3c8c8d4801d37773d856ce89ea7789c8a262b43e889976bc6351eb7",
+        "models/lfbo/weighting.py": "0da9aff1686a4e094b533f2e3a3c5edf7d99a643a15a9a620b43a6af6555dce1",
+        "models/malibo/training.py": "358bdc5632c6a2edd181f86af2e5e951b04483b59d3424af5b79dd4306f5ee4d",
+        "models/malibo/meta_net.py": "0854103cba2b00e1c26b337026eb5204d4bf5e2105e5c031e1c049ec2c6d0861",
+        "models/metagamebo_remake/game.py": "d75f9ca72f8278f666cae8e900d7f80b4ab7098d5ebf2a6743083f439383022b",
+        "models/metagamebo_remake/kdpp.py": "92c81a30bd29d27ea3c8b6eef3864846c99ce08df88ed317f7ded452425fe843"
+      },
+      "versions": {
+        "python": [
+          3,
+          11,
+          9
+        ],
+        "torch": "2.15.0+cpu",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1"
+      }
+    },
+    "gradient_mode": "last_layer",
+    "selector": {
+      "alpha": 0.7,
+      "kappa": 0.5,
+      "alignment_interval": 10,
+      "warmup": 50,
+      "difficulty": "raw",
+      "beta": 0.9
+    },
+    "leader_source": "cc8e7306118e838a381cb024fff458984dca43f7240462e5531e29b4cd4e07b8"
+  },
+  "config_id": "9817dbe91c3ccd30ac89f46e11eb488d80af701c9c61fc5acf14a4cf1b47879d",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "baseline_training": false,
+  "scheduled_methods": [
+    "gu_cvar"
+  ],
+  "dataset": "Forrester"
+}

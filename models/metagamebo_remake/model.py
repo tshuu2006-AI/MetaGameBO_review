@@ -10,7 +10,7 @@ from typing import Optional
 
 from models.malibo.model import MALIBO
 from models.malibo.training import AllSamples, AllTasks, MetaTrainConfig
-from models.metagamebo_remake.game import CVaRTasks, KDPPSamples
+from models.metagamebo_remake.game import CVaRTasks, KDPPSamples, NoiseAwareCVaRTasks
 
 
 @dataclass
@@ -31,6 +31,12 @@ class GameConfig:
     kdpp_frac: float = 0.4
     eta_s: float = 0.1
     is_grad: bool = True
+    priority_mode: Optional[str] = None
+    priority_beta: float = 0.9
+    priority_beta_v: float = 0.9
+    priority_gamma: float = 0.5
+    priority_eps: float = 1e-8
+    priority_warmup: int = 50
 
 
 class MetaGameBORemake(MALIBO):
@@ -61,7 +67,12 @@ class MetaGameBORemake(MALIBO):
             ``(task_selector, sample_selector)``; MALIBO's ERM selectors for a switched-off level.
         """
         g = self.game
-        ts = CVaRTasks(g.alpha_task) if g.task_level == "cvar" else AllTasks()
+        if g.task_level == "cvar" and g.priority_mode is not None:
+            ts = NoiseAwareCVaRTasks(g.alpha_task, g.priority_mode, g.priority_beta,
+                                     g.priority_beta_v, g.priority_gamma,
+                                     g.priority_eps, g.priority_warmup)
+        else:
+            ts = CVaRTasks(g.alpha_task) if g.task_level == "cvar" else AllTasks()
         if g.sample_level is None:
             ss = AllSamples()
         else:

@@ -11,29 +11,31 @@ Phần này tóm tắt đánh giá của nhóm về bài báo. Mỗi điểm đ�
 ### Điểm mạnh
 
 Ba điểm mạnh nằm trong thư mục [`positive/`](positive):
-- [`Strength_summary.md`](positive/Strength_summary.md): tóm tắt một trang;
 - [`Strength_detailed.md`](positive/Strength_detailed.md): chứng minh đầy đủ và so sánh với các công trình trước;
 - [`strengths.ipynb`](positive/strengths.ipynb): kiểm chứng trên nhiều setting và nhiều seed.
 
 | | Điểm mạnh | Chứng minh | Kiểm chứng trong notebook |
 |---|---|---|---|
 | 1 | Meta-train theo CVaR của loss giữa các task, thay vì loss trung bình như MALIBO, ABLR, FSBO | Mệnh đề 1: CVaR là cận trên cho loss trung bình của mọi nhóm chiếm ít nhất (1 − α) số task meta-training | 26 setting × 50 seed, giữ ở 24/26. Setting gốc: loss nhóm task khó trên task test mới giảm 27 %, đổi lại loss trung bình tăng 16 % |
-| 2 | Trong chế độ lồi mạnh mà bài giả thiết, trò chơi mức task (Equation 5) nhất quán với CVaR | Mệnh đề 3 (Sion's minimax theorem): cân bằng trùng nghiệm CVaR. Mệnh đề 4 (Danskin's theorem): phần mức task của Algorithm 1 là projected subgradient descent trên CVaR. Mệnh đề 5: phần θ của Theorem 1 hội tụ với tốc độ O(1/t), chặt hơn O(log t / t) | 10 setting × 20 seed, giữ ở 10/10. Cân bằng trùng nghiệm CVaR với sai khác ≤ 8·10⁻⁶; cận hội tụ đúng ở 200/200 lần chạy |
+| 2 | Trong chế độ lồi mạnh mà bài giả thiết, trò chơi mức task (Equation 5) nhất quán với CVaR | Mệnh đề 3 (Sion's minimax theorem): cân bằng trùng nghiệm CVaR. Mệnh đề 4 (Danskin's theorem): phần mức task của Algorithm 1 là projected subgradient descent trên CVaR. Mệnh đề 5: phần θ của Theorem 1 hội tụ với tốc độ O(1/t), chặt hơn O(log t / t) | Đúng với mọi seed vì đã được chứng minh. Kiểm bằng số trên 10 setting × 20 seed: cận hội tụ đúng ở cả 200/200 lần chạy (với bước học giảm dần); cân bằng trùng nghiệm CVaR tới độ chính xác của solver |
 | 3 | Bền hơn khi task mục tiêu có nhiều task khó hơn lúc meta-train (distribution shift) | Hệ quả của Mệnh đề 1 | 26 setting × 50 seed, giữ ở 24/26. Setting gốc: khi target chuyển từ toàn task điển hình sang toàn task khó, loss của mô hình CVaR tăng 0.02, loss của mô hình tối ưu trung bình (ERM) tăng 0.36 |
 
 Phạm vi của các kết quả trên:
 - Bằng chứng là về loss phân loại, chưa phải regret của Bayesian optimization.
 - Điểm mạnh 2 cần top-K chính xác và bước học giảm dần.
-- Điểm mạnh 3: khi tỉ lệ task khó ở target dưới khoảng 40 % (lúc train là 20 %), mô hình tối ưu trung bình vẫn tốt hơn.
+- Điểm mạnh 3: khi tỉ lệ task khó ở target dưới điểm cắt p\* (40 % với Forrester, 65 % với Branin; lúc meta-train là 20 %), mô hình tối ưu trung bình vẫn tốt hơn.
 
 Chạy lại: mở `positive/strengths.ipynb` bằng `.venv` của dự án và chạy toàn bộ (khoảng 4 phút trên CPU 4 luồng). Đặt `WANDB_MODE=disabled` nếu không muốn log lên W&B, và `STRENGTHS_QUICK=1` để chạy bản rút gọn.
+
+Run trên W&B (tag `strengths`): [tổng hợp](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/1nufzhgw) · [điểm mạnh 1, setting gốc](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/m3gmfho3) · [điểm mạnh 2, setting gốc](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/jf7mywqs) · [điểm mạnh 3, setting gốc](https://forge.coreweave.com/wandb/phuochcmusfit-university-of-science-hcm-vnu/metagamebo-midterm-2026/runs/u1nidepz). Mỗi run có bảng `per_seed` chứa số liệu từng seed và mục `charts` chứa hình của setting đó.
 
 ### Điểm yếu và hướng phát triển
 
 | | Điểm yếu | Bằng chứng | Hướng phát triển |
 |---|---|---|---|
 | 1 | k-DPP với kernel đường chéo không đưa khoảng cách giữa các điểm vào xác suất chọn, nên không thúc đẩy chọn mẫu đa dạng | Mục [Đối chứng k-DPP](#metagamebo--đối-chứng-k-dpp) bên dưới: khi hai điểm cách nhau 0,01, kernel đường chéo vẫn chọn cặp đó với xác suất 33,18 %, kernel RBF chỉ 0,63 %. Trên Forrester, kernel RBF giảm CVaR₀.₈ (cùng trọng số EI) từ 12,35064 xuống 10,47049 | Thay kernel đường chéo bằng kernel RBF, tức bổ sung độ tương đồng theo khoảng cách |
-| 2 | Khả năng tái lập: appendix chứa siêu tham số không có, hồ sơ thí nghiệm gốc đã mất, và hai script công bố không chạy được nguyên trạng | [`DEVIATION_ANALYSIS.md`](DEVIATION_ANALYSIS.md), mục 6 | Các khuyến nghị ở mục 7 của `DEVIATION_ANALYSIS.md` |
+| 2 | Task-level leader chọn task chỉ theo raw loss (CVaR–KDE), không xét hướng gradient: task có loss cao vẫn có thể kéo cập nhật ngược hướng giảm loss trung bình hoặc rủi ro đuôi | Trên Forrester (2 seed), tương quan Spearman giữa raw loss lúc huấn luyện và loss held-out là −0,313 và −0,215; tập task được chọn không trùng task nào trong 40 task có loss held-out lớn nhất ([`docs/GRADIENT_UTILITY_CVAR.md`](docs/GRADIENT_UTILITY_CVAR.md), mục 5) | GU-CVaR: điểm ưu tiên S_i = L_i(1 + κA_i), với A_i là độ tương thích gradient của task với gradient trung bình và gradient đuôi (mục [GU-CVaR](#cải-tiến-task-level-leader-từ-cvar-sang-gu-cvar) bên dưới). Chưa có so sánh theo cặp với CVaR–KDE |
+| 3 | Khả năng tái lập (không đưa lên poster): appendix chứa siêu tham số không có, hồ sơ thí nghiệm gốc đã mất, và hai script công bố không chạy được nguyên trạng | [`docs/DEVIATION_ANALYSIS.md`](docs/DEVIATION_ANALYSIS.md), mục 6 | Các khuyến nghị ở mục 7 của `docs/DEVIATION_ANALYSIS.md` |
 
 ## Project layout
 
@@ -47,13 +49,23 @@ models/                     one sub-package per optimizer, with its own componen
   ablr/                     ABLR (meta-learned features + Bayesian linear regression)
   rgpe/                     RGPE (ranking-weighted GP ensemble)
   malibo/                   meta_net.py, training.py (meta-training loop), adapters.py, model.py
-  metagamebo_remake/        game.py (CVaR leader, k-DPP follower), kdpp.py, model.py
+  metagamebo_remake/        game.py (CVaR / noise-aware CVaR leader, k-DPP follower), gradient_utility.py
+                            (GU-CVaR leader), kdpp.py, model.py
   metagamebo_original/      model.py (wrapper); author/ = github.com/Allen0497/MetaGameBO, unchanged
 benchmarks/                 forrester.py, hpobench.py (FCNet), nasbench201.py, hpob.py, common.py
   data/                     downloaded data (not in git, see below)
-experiments/                analyze_<dataset>.py + common.py (parallel runner, tables, plots)
+experiments/                analyze_<dataset>.py + common.py (parallel runner, tables, plots);
+                            kdpp_*.py (k-DPP kernel study); forrester_gradient_utility_cvar.py,
+                            forrester_noise_aware_cvar.py (task-selection variants)
+configs/                    kdpp_phase2.yaml (k-DPP sampling study)
 visualizer/                 plotting style and extra figures (data, training, distributions)
-results/                    <dataset>_benchmark.md, <dataset>_plot.png, raw/ (per-job JSON cache)
+results/                    <dataset>_benchmark.md, <dataset>_plot.png, raw/ (per-job JSON cache),
+                            kdpp/, forrester_gu_cvar4/, forrester_noise_aware_cvar/ (summaries, plots)
+positive/                   strengths: strengths.ipynb (multi-seed checks), Strength_detailed.md (proofs)
+docs/                       DEVIATION_ANALYSIS.md, GRADIENT_UTILITY_CVAR.md, NOISE_AWARE_CVAR.md
+scripts/                    upload_results_wandb.py (import archived results into W&B, dry-run by default)
+tests/                      unit tests (python -m unittest discover -s tests -t .)
+metagamebo.ipynb, kaggle_run.py, kaggle_forrester_gu_cvar.ipynb   notebook / Kaggle entry points
 ```
 
 `models.build(name, bounds, seed)` creates any method by its display name
@@ -85,7 +97,13 @@ and scores the incumbent by its mean value; results go to `<dataset>_noisy_*`.
 instead of the surrogate, as the MALIBO / MetaGameBO code does; results go to
 `hpob_discrete_*` (`--budget 105` = 5 initial points + 100 steps, the MALIBO protocol).
 
-`DEVIATION_ANALYSIS.md` compares the paper's evaluation with this reproduction.
+`docs/DEVIATION_ANALYSIS.md` compares the paper's evaluation with this reproduction.
+
+Tests (no data download needed):
+
+```
+python -m unittest discover -s tests -t .
+```
 
 ## Metrics
 
@@ -112,7 +130,7 @@ Setting: 200 tasks x 32 points, 100 epochs, batch 10 (author `run_forrester.py`)
 
 ## MetaGameBO · Đối chứng k-DPP
 
-Kho mã của nhóm tái lập kết quả MetaGameBO trên Forrester và các bộ benchmark AutoML. Nhánh này kiểm tra liệu **đưa khoảng cách giữa các điểm vào kernel k-DPP có giúp chọn mẫu đa dạng hơn và cải thiện MetaGameBO trên Forrester** hay không. [Bài báo](paper.pdf) · [Phân tích tái lập của nhóm](DEVIATION_ANALYSIS.md)
+Kho mã của nhóm tái lập kết quả MetaGameBO trên Forrester và các bộ benchmark AutoML. Nhánh này kiểm tra liệu **đưa khoảng cách giữa các điểm vào kernel k-DPP có giúp chọn mẫu đa dạng hơn và cải thiện MetaGameBO trên Forrester** hay không. [Bài báo](paper.pdf) · [Phân tích tái lập của nhóm](docs/DEVIATION_ANALYSIS.md)
 
 ### Hạn chế và hướng phát triển
 
@@ -224,6 +242,81 @@ python -m experiments.kdpp_report --evidence runs/kdpp/replay-evidence
 
 </details>
 
-### Thực nghiệm chung của nhóm
+## Cải tiến Task-Level Leader từ CVaR sang GU-CVaR
+
+### Động lực và phương pháp
+
+Trong bài báo MetaGameBO, Task-Level Leader tính loss của từng task, ước lượng ngưỡng phân vị bằng Gaussian KDE và chọn các task có loss cao hơn hoặc bằng ngưỡng. Loss cao thể hiện độ khó tại thời điểm đánh giá, nhưng chưa cho biết gradient của task có hỗ trợ giảm loss trung bình và rủi ro đuôi hay không. Nhóm đề xuất **Dual-Metric Gradient-Utility-Aware CVaR (GU-CVaR)** để đưa mức độ tương thích gradient vào điểm ưu tiên task.
+
+Phần cải tiến được triển khai trên **MetaGameBO Remake** với bộ chọn CVaR–KDE theo mô tả trong bài báo. Mã tác giả được phát hành dùng cách sắp xếp loss và lấy các task ở đuôi. Vì vậy, kết quả GU-CVaR cần được đối chiếu với baseline Remake có cùng giao thức thực nghiệm.
+
+Với loss $L_i$ và gradient theo task $g_i$, nhóm xây dựng hai gradient tham chiếu trên dữ liệu training:
+
+$$
+g_{\mathrm{avg}}=\frac{1}{M}\sum_{i=1}^{M}g_i,
+\qquad
+g_{\mathrm{tail}}=\sum_{i=1}^{M}q_i g_i.
+$$
+
+Trong đó $q_i$ là trọng số của CVaR thực nghiệm ở mức $\alpha$, có xử lý tail mass phân số và chia đều phần khối lượng còn lại giữa các loss đồng hạng ở biên. Điểm ưu tiên được tính bằng:
+
+$$
+A_i=\min\!\left(
+\frac{\langle g_i,g_{\mathrm{avg}}\rangle}{\|g_i\|\|g_{\mathrm{avg}}\|+\varepsilon},
+\frac{\langle g_i,g_{\mathrm{tail}}\rangle}{\|g_i\|\|g_{\mathrm{tail}}\|+\varepsilon}
+\right),
+\qquad
+S_i=L_i(1+\kappa A_i).
+$$
+
+Gradient có tích vô hướng dương với cả hai gradient tham chiếu tạo hướng giảm chung theo xấp xỉ Taylor bậc nhất tại điểm khả vi. Giá trị nhỏ nhất của hai cosine làm giảm ưu tiên của task xung đột với một trong hai mục tiêu. Khi $\kappa=0$, điểm ưu tiên trở về raw loss. Với loss không âm và $0\le\kappa\le1$, ta có $(1-\kappa)L_i\le S_i\le(1+\kappa)L_i$.
+
+Leader đưa $S_i$ vào bộ chọn Gaussian KDE để lấy tập chỉ số task. Follower tiếp tục tối ưu loss gốc trên các task được chọn bằng k-DPP đường chéo và cập nhật trọng số mẫu theo cơ chế của Remake. Phần cải tiến này tập trung vào tín hiệu chọn task.
+
+Implementation dùng gradient analytical theo trọng số và bias của lớp phân loại chung cuối cùng `mean(phi)`. Feature được lấy từ lượt forward tính loss sẵn có. Alignment được tính mỗi 10 bước sau 50 bước warm-up, rồi lưu cache để sử dụng cùng raw loss mới ở các bước xen giữa. Công thức gradient của head đã được đối chiếu với PyTorch autograd; nhánh $\kappa=0$ đã được kiểm tra tương đương baseline qua các mốc 1, 10 và 50 bước.
+
+[Mã Leader GU-CVaR](models/metagamebo_remake/gradient_utility.py) · [Kiểm thử](tests/test_gradient_utility_cvar.py) · [Phân tích toán học và giới hạn](docs/GRADIENT_UTILITY_CVAR.md)
+
+### Kết quả Forrester — `forrester_gu_cvar4`
+
+Kết quả dưới đây được tổng hợp lại từ 10 file JSON theo seed của run `forrester_gu_cvar4`; bảng tóm tắt nằm trong `results/forrester_gu_cvar4/summary/`. **Run này dùng $\alpha=0{,}7$ cho cả training và evaluation**, với $\kappa=0{,}5$, raw task loss, alignment interval 10 và warm-up 50. Mỗi seed dùng 200 source task × 32 observation, 2.000 bước Adam, learning rate 0,001, log mỗi 50 bước, CPU và BO budget 0.
+
+| Chỉ số | Trung bình ± sai số chuẩn, seed 0–9 |
+|---|---:|
+| Held-out Average Task Loss ↓ | 0,672050 ± 0,007561 |
+| Held-out CVaR₀.₇ ↓ | 0,929742 ± 0,014800 |
+| Thời gian huấn luyện mỗi seed | 160,921 ± 3,049 giây |
+| Thời gian tính alignment mỗi seed | 0,347 ± 0,008 giây |
+
+Thời gian tính alignment chiếm khoảng 0,215% tổng thời gian huấn luyện trong các run đã lưu. Con số này đo riêng phần tính gradient và cosine phục vụ alignment. Bộ kết quả chạy với baseline bị tắt, nên chưa có paired comparison để xác nhận GU-CVaR cải thiện đồng thời hai metric so với CVaR–KDE.
+
+Giao thức đánh giá hiện tại chia theo dòng sau khi LFBO nhân bản mẫu, nên cùng một observation có thể xuất hiện ở cả training và held-out. Gradient lớp cuối là proxy cho gradient toàn mạng; cache có thể lỗi thời khi mô hình thay đổi. Các kết quả cần được đọc trong phạm vi giao thức Forrester này.
+
+[Cấu hình run](results/forrester_gu_cvar4/configs/experiment_config.json) · [CSV theo seed](results/forrester_gu_cvar4/summary/forrester_gu_cvar_per_seed.csv) · [Bảng tổng hợp](results/forrester_gu_cvar4/summary/forrester_gu_cvar_summary.csv) · [Trạng thái baseline](results/forrester_gu_cvar4/summary/baseline_compatibility_audit.json)
+
+![Đường cong huấn luyện và held-out của GU-CVaR trên Forrester, alpha 0.7](results/forrester_gu_cvar4/plots/forrester_gu_cvar_training_curves.png)
+
+[Biểu đồ gradient alignment và task selection](results/forrester_gu_cvar4/plots/forrester_gu_cvar_gradient_alignment.png)
+
+### Chạy lại GU-CVaR trên Forrester
+
+Import [notebook Kaggle](kaggle_forrester_gu_cvar.ipynb) và thêm repository này (hoặc một ZIP chứa `benchmarks/`, `models/`, `experiments/`) vào Kaggle Input, đặt `SEEDS = 10` và `ALPHA = 0.7` để dùng cấu hình của bộ kết quả trên. Runner chuyên biệt chỉ lên lịch GU-CVaR trên Forrester, lưu từng seed và hỗ trợ tiếp tục khi metadata khớp.
+
+Từ thư mục gốc repository:
+
+```bash
+python -m experiments.forrester_gradient_utility_cvar \
+  --seeds 10 --iterations 2000 --alpha 0.7 --kappa 0.5 \
+  --alignment-interval 10 --warmup 50 --gradient-mode last_layer \
+  --no-baseline --resume --output results/forrester_gu_cvar_replay
+```
+
+Các lựa chọn siêu tham số và 10 seed này thuộc đánh giá thăm dò. Để định lượng mức cải thiện, cần baseline CVaR–KDE có cùng alpha, dữ liệu, split, khởi tạo, ngân sách huấn luyện và định nghĩa metric.
+
+### Biến thể Noise-Aware CVaR
+
+Một hướng khác cho leader dùng EMA của loss từng task (N1, Stable CVaR) hoặc EMA trừ một phạt độ biến động (N2, Noise-Aware CVaR) thay cho raw loss, follower giữ nguyên. Kết quả hiện có là 2 seed, chưa có baseline ghép cặp, nên chỉ mang tính thăm dò. [Mã](models/metagamebo_remake/game.py) (`NoiseAwareCVaRTasks`) · [Runner](experiments/forrester_noise_aware_cvar.py) · [Kiểm thử](tests/test_noise_aware_cvar.py) · [Công thức, kết quả và giới hạn](docs/NOISE_AWARE_CVAR.md) · [Tóm tắt kết quả](results/forrester_noise_aware_cvar/summary)
+
+## Thực nghiệm chung của nhóm
 
 Các thực nghiệm Forrester, HPOBench, NAS-Bench-201 và HPO-B có thể chạy qua [notebook](metagamebo.ipynb) hoặc [script Kaggle](kaggle_run.py). Với Forrester, nhóm đánh giá classifier loss và CVaR trên task loss. Với các benchmark AutoML, nhóm đánh giá normalized regret. [Hướng dẫn trên nhánh Kaggle](https://github.com/tshuu2006-AI/MetaGameBO_review/tree/kaggle#running)

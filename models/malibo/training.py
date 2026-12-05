@@ -16,6 +16,7 @@ loss is ``sum_i w_i BCE(p_i, z_i) / n_task`` and CVaR averages the
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from time import perf_counter
 from typing import Callable, Optional, Sequence
 
 import numpy as np
@@ -143,6 +144,8 @@ class TrainLog:
     val_avg_task_loss: list = field(default_factory=list)
     val_cvar_task_loss: list = field(default_factory=list)
     final: dict = field(default_factory=dict)
+    diagnostics: list = field(default_factory=list)
+    step_diagnostics: list = field(default_factory=list)
 
 
 @dataclass
@@ -173,8 +176,10 @@ class TrainSnapshot:
     xi: Optional[float] = None  # CVaR threshold of the task selector, if any
 
 
-def per_task_loss(net: MetaNet, X, lab, w, tid, n_tasks) -> np.ndarray:
+def per_task_loss(net: MetaNet, X, lab, w, tid, n_tasks, *, observe_logits=None) -> np.ndarray:
     """Mean weighted BCE of each task, computed in eval mode (no embedding noise).
+
+    The optional observe_logits diagnostic receives tensors from the same no-grad forward.
 
     Args:
         net: Meta-classifier.
@@ -194,6 +199,8 @@ def per_task_loss(net: MetaNet, X, lab, w, tid, n_tasks) -> np.ndarray:
         l = torch.nn.functional.binary_cross_entropy_with_logits(logit, lab, reduction="none") * w
         s = torch.zeros(n_tasks + 1, dtype=DT).index_add_(0, tid, l)  # loss sum per task
         c = torch.zeros(n_tasks + 1, dtype=DT).index_add_(0, tid, torch.ones_like(l))
+        if observe_logits is not None:
+            observe_logits(logit, lab, w, tid, c)
     net.train(was_training)
     s, c = s[1:].numpy(), c[1:].numpy()  # drop index 0 (target task)
     return np.divide(s, c, out=np.full_like(s, np.nan), where=c > 0)
@@ -261,7 +268,7 @@ class AllSamples:
 
 def meta_train(tasks: Sequence, cfg: MetaTrainConfig, task_selector=None, sample_selector=None,
                callback: Optional[Callable[[TrainSnapshot], None]] = None, log_every: int = 50,
-               callback_every: Optional[int] = None):
+               callback_every: Optional[int] = None, *, stop_requested=None, timings=None):
     """Meta-train the classifier with pluggable task and sample selectors (full-batch Adam).
 
     Args:
@@ -273,6 +280,8 @@ def meta_train(tasks: Sequence, cfg: MetaTrainConfig, task_selector=None, sample
         callback: Called with a ``TrainSnapshot`` every ``callback_every`` iterations.
         log_every: ``TrainLog`` period.
         callback_every: Callback period (default ``log_every``).
+        stop_requested: Optional predicate checked before each optimizer step.
+        timings: Optional mapping with a ``follower_seconds`` counter.
 
     Returns:
         ``(net, log)``: the trained network (eval mode) and its ``TrainLog``.
@@ -306,9 +315,12 @@ def meta_train(tasks: Sequence, cfg: MetaTrainConfig, task_selector=None, sample
     cb_every = callback_every or log_every
     opt = torch.optim.Adam(net.parameters(), lr=cfg.lr)
     log = TrainLog()
+    observe_losses = getattr(task_selector, "observe_losses", per_task_loss)
     for it in range(cfg.iters):
+        if stop_requested is not None and stop_requested():
+            raise TimeoutError("Training stopped at the time limit before the seed completed")
         # 1) task level: losses of all tasks, the selector picks the tasks of this step
-        L = per_task_loss(net, X, LAB, W_util, TID, M)
+        L = observe_losses(net, X, LAB, W_util, TID, M)
         hard = task_selector.select(L)
         last = it == cfg.iters - 1
         do_log = it % log_every == 0 or last
@@ -322,13 +334,23 @@ def meta_train(tasks: Sequence, cfg: MetaTrainConfig, task_selector=None, sample
             if Lv is not None:
                 log.val_avg_task_loss.append(float(np.nanmean(Lv)))
                 log.val_cvar_task_loss.append(cvar(Lv, cfg.alpha))
+            selector_diagnostics = getattr(task_selector, "last_diagnostics", None)
+            if selector_diagnostics:
+                log.diagnostics.append({
+                    key: value.tolist() if isinstance(value, np.ndarray) else value
+                    for key, value in selector_diagnostics.items()
+                })
         if do_cb:
             callback(TrainSnapshot(it, net, L.copy(), np.array(hard), X.numpy(), LAB.numpy(), TID.numpy(),
                                    W_util.numpy().copy(), sample_selector.weights.numpy().copy(), Lv,
                                    getattr(task_selector, "xi", None)))
 
         # 2) sample level: samples of the selected tasks and their gradient weights
+        if timings is not None:
+            follower_started = perf_counter()
         idx, gw = sample_selector.select(hard)
+        if timings is not None:
+            timings["follower_seconds"] += perf_counter() - follower_started
         idx_t = torch.as_tensor(idx)
         logit = net(X[idx_t], TID[idx_t])
         per = torch.nn.functional.binary_cross_entropy_with_logits(logit, LAB[idx_t], reduction="none")
@@ -336,11 +358,31 @@ def meta_train(tasks: Sequence, cfg: MetaTrainConfig, task_selector=None, sample
         cnt = torch.zeros(M + 1, dtype=DT).index_add_(0, task_of, torch.ones_like(per))
         pred_loss = ((per * gw) / cnt[task_of]).sum() / len(hard)  # mean over tasks of task means
         ks, cv = ks_cov_loss(net.emb[1:])  # regularise the meta-task embeddings towards N(0, I)
-        loss = pred_loss + cfg.emb_weight * (ks_w * ks + cv_w * cv)
+        embedding_regularization = cfg.emb_weight * (ks_w * ks + cv_w * cv)
+        loss = pred_loss + embedding_regularization
         opt.zero_grad()
         loss.backward()
+        if do_log:
+            grad_norm = torch.sqrt(sum((p.grad.detach() ** 2).sum() for p in net.parameters()
+                                       if p.grad is not None))
         opt.step()
+        if do_log:
+            parameter_norm = torch.sqrt(sum((p.detach() ** 2).sum() for p in net.parameters()))
+            log.step_diagnostics.append({
+                "iteration": it,
+                "selected_sample_ids": np.asarray(idx).tolist(),
+                "gradient_weights": gw.detach().numpy().tolist(),
+                "prediction_loss": float(pred_loss.detach()),
+                "embedding_regularization": float(embedding_regularization.detach()),
+                "total_loss": float(loss.detach()),
+                "gradient_norm": float(grad_norm),
+                "parameter_norm_after_update": float(parameter_norm),
+            })
+        if timings is not None:
+            follower_started = perf_counter()
         sample_selector.update(hard, idx, per.detach().numpy())  # 3) e.g. k-DPP / Eq. (6) update
+        if timings is not None:
+            timings["follower_seconds"] += perf_counter() - follower_started
 
     # losses of the trained network (Table 1)
     L = per_task_loss(net, X, LAB, W_util, TID, M)
